@@ -1,0 +1,75 @@
+---
+layout: page
+show_sidebar: false
+---
+{% comment %}
+  The Resources page: one card per entry of _data/resources.yml, in the same
+  markup and style as the theme's Tools page (list-tools.html), so both look
+  alike. Each card links to the entry's url (no url: the card is not a link,
+  e.g. a site still in the making); urlCode adds a "source" link, badge a
+  small label above the name.
+{% endcomment %}
+
+{% assign cols = page.cols | default: "one-quarter" %}
+{% assign resources = site.data.resources %}
+
+{% comment %} Card icons in the site's primary blue (_config.yml primary-color), lighter in dark mode. {% endcomment %}
+<style>
+    .resources-list .card.tool .card-image svg { fill: {{ site.primary-color | default: "#0068b4" }}; }
+    [data-theme="dark"] .resources-list .card.tool .card-image svg { fill: #5aa6e6; }
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) .resources-list .card.tool .card-image svg { fill: #5aa6e6; }
+        :root:not([data-theme]) .resources-list .resource-badge { background: #3a2d0d; color: #f0b630; border-color: #6b5214; }
+    }
+    /* "In the making" and similar: a small amber label above the name */
+    .resources-list .resource-badge { display: inline-block; margin-bottom: .5rem; padding: .1rem .55rem; border: 1px solid #f0c96a; border-radius: 999px; background: #fdf0d2; color: #8a5a00; font-size: .72rem; letter-spacing: .02em; }
+    [data-theme="dark"] .resources-list .resource-badge { background: #3a2d0d; color: #f0b630; border-color: #6b5214; }
+</style>
+
+<div class="columns is-multiline collaborations resources-list">
+    {% if content %}
+        <div class="column is-12">
+            {{ content }}
+        </div>
+    {% endif %}
+
+    <div class="column is-12">
+        <div class="columns is-multiline">
+        {% for item in resources %}
+            <div class="column tool is-full-mobile is-half-tablet is-{{ cols }}-desktop">
+                {% if item.url %}<a class="no-decoration" href="{{ item.url }}">{% endif %}
+                    <div class="card tool">
+                        <div class="card-image">
+                            <figure class="image ml-0 mr-l">
+                                {% if item.logo contains ".svg#" %}
+                                    <svg><use href="{{ item.logo }}"/></svg>
+                                {% elsif item.logo %}
+                                    <img src="{{ item.logo }}" alt="{{ item.name }}">
+                                {% else %}
+                                    <img class="default" alt="{{ item.name }}">
+                                {% endif %}
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            {% if item.badge %}
+                                <span class="resource-badge">{{ item.badge }}</span>
+                            {% endif %}
+                            <p class="title is-4">{{ item.name }}</p>
+                            {% if item.nameAddon %}
+                                <p class="subtitle is-4 addon"><small>{{ item.nameAddon }}</small></p>
+                            {% endif %}
+                            {% if item.description %}
+                                <hr />
+                                <p class="subtitle is-4 addon"><small>{{ item.description }}</small></p>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% if item.url %}</a>{% endif %}
+                {% if item.urlCode %}
+                    <p class="has-text-right is-size-7 mt-1"><a href="{{ item.urlCode }}">source</a></p>
+                {% endif %}
+            </div>
+        {% endfor %}
+        </div>
+    </div>
+</div>

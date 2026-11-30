@@ -6,8 +6,6 @@
   link: /events/
 # - name: News
 #   link: /news/
-- name: Knowledge Base
-  link: /pqc-kb/
 - name: People
   link: /people/
   dropdown:
@@ -21,6 +19,8 @@
   link: /projects/
 - name: Publications
   link: /publications/
+- name: Resources
+  link: /resources/
 - name: Teaching
   link: /teaching/
 # - name: Internships and Theses

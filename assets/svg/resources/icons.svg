@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Icons of the sites on the Resources page (_data/resources.yml), with no colour of their own:
+       like the theme's icon sprites, they take the fill the theme gives card icons (the text colour). Each one is that site's own favicon. -->
+  <!-- Vote App: a ballot paper with a tick, cut out of a disc (vote-app-doc, static/icons/vote-ballot.svg);
+       the tick is the outline of that file's 2.6-wide stroke, so it takes the same fill as the disc -->
+  <symbol id="vote-ballot" viewBox="0 0 32 32">
+    <path fill-rule="evenodd" d="M16 0a16 16 0 1 0 0 32a16 16 0 1 0 0-32Z M10.5 6h11a1.5 1.5 0 0 1 1.5 1.5v17a1.5 1.5 0 0 1-1.5 1.5h-11a1.5 1.5 0 0 1-1.5-1.5v-17a1.5 1.5 0 0 1 1.5-1.5Z"/>
+    <path d="M11.08 17.42 L15.12 21.46 L21.52 13.3 L19.48 11.7 L14.88 17.54 L12.92 15.58Z"/>
+  </symbol>
+  <!-- Proof System Gallery: a straight-line pi cut through a disc (age-verification-framework,
+       docs/static/icons/pi-cut-2.svg). The cut (bar y 7.8 to 13.2 across, legs x 6.9 to 12.3 and
+       19.7 to 25.1 down) leaves four pieces of the disc, drawn here as plain paths -->
+  <symbol id="pi-cut" viewBox="0 0 32 32">
+    <path d="M2.261 7.8 A16 16 0 0 1 29.739 7.8 Z"/>
+    <path d="M6.9 13.2 L0.247 13.2 A16 16 0 0 0 6.9 29.16 Z"/>
+    <path d="M12.3 13.2 L19.7 13.2 L19.7 31.566 A16 16 0 0 1 12.3 31.566 Z"/>
+    <path d="M25.1 13.2 L31.753 13.2 A16 16 0 0 1 25.1 29.16 Z"/>
+  </symbol>
+</svg>

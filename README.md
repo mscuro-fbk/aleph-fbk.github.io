@@ -13,6 +13,7 @@ Table of Contents:
   - [Remove a person](#remove-a-person)
   - [Add a thesis](#add-a-thesis)
   - [Add a tool](#add-a-tool)
+  - [Add a resource](#add-a-resource)
   - [Add a publication](#add-a-publication)
   - [Add a tag](#add-a-tag)
   - [Add a destination](#add-a-destination)
@@ -122,6 +123,13 @@ You can add a thesis in the [`_data/theses.yml`](./_data/theses.yml) file using 
 1. Create a new file in [`_tools`](./_tools/).
 2. Add a new entry in [`_data/tools.yml`](./_data/tools.yml).
 3. Add the tool's `id` to any related [`_projects/`](./_projects/).
+
+### Add a resource
+
+Resources are websites the unit maintains alongside its research (knowledge bases, documentation, explainers), listed on the [Resources](https://aleph.fbk.eu/resources/) page. Each one is usually its own repository published with GitHub Pages under `aleph.fbk.eu/<repository>/`.
+
+1. Add a new entry in [`_data/resources.yml`](./_data/resources.yml): `id`, `name`, `nameAddon`, an optional `description`, a `logo` (an icon from `/assets/svg/material-design-icons/icons.svg#<icon id>` or an image path), the `url` the card opens and, optionally, `urlCode` for the repository. For a site that is not online yet, leave out `url` (the card is then not a link) and add `badge: In the making`. To use a site's own symbol as its icon, add it as a `<symbol>` to [`assets/svg/resources/icons.svg`](./assets/svg/resources/icons.svg), drawn without colours (the page colours the icons), and set `logo: /assets/svg/resources/icons.svg#<symbol id>`.
+2. The page itself ([`resources.md`](./resources.md), layout [`_layouts/list-resources.html`](./_layouts/list-resources.html)) needs no change.
 
 ### Add a publication
 You can add a publication in the [`_data/publications.yml`](./_data/publications.yml) file using the template you find at the top of the file.
