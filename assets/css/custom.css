@@ -185,3 +185,64 @@
   .filters:not(.is-open) h2 { margin-bottom: 0 !important; }
   .filters-toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 }
+
+/* ---------- Cards: projects, tools, collaborations ---------- */
+.column.project > a,
+.column.tool > a,
+.column.collaboration > a { display: block; height: 100%; }
+.card.project,
+.card.tool,
+.card.enterprise {
+  height: 100%;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+a:hover > .card.project,
+a:hover > .card.tool,
+a:hover > .card.enterprise { transform: translateY(-2px); }
+
+/* Logo area: same height for every card; logos and icons scaled to fit */
+.card.project .card-image,
+.card.tool .card-image,
+.card.enterprise .card-image { height: 150px; }
+.card.project .card-image figure,
+.card.tool .card-image figure,
+.card.enterprise .card-image figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+}
+.card.project .card-image img,
+.card.tool .card-image img,
+.card.enterprise .card-image img {
+  max-height: 110px;
+  max-width: 100%;
+  object-fit: contain;
+}
+.card.project .card-image svg,
+.card.tool .card-image svg,
+.card.enterprise .card-image svg {
+  width: auto;
+  height: 84px;
+  max-width: 100%;
+  fill: var(--color-text-primary);
+}
+
+/* Text: title, then one or two muted lines; the theme's divider only appears for
+ * cards with a description, which made cards look different from each other. */
+.card.project .card-content hr,
+.card.tool .card-content hr,
+.card.enterprise .card-content hr { display: none; }
+.card.project .card-content .title,
+.card.tool .card-content .title,
+.card.enterprise .card-content .title { margin-bottom: 0.4rem !important; line-height: 1.3; }
+.card.project .card-content .subtitle,
+.card.tool .card-content .subtitle,
+.card.enterprise .card-content .subtitle {
+  margin-top: 0 !important;
+  margin-bottom: 0.3rem !important;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
