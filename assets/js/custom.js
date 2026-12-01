@@ -35,3 +35,21 @@
   });
   render();
 })();
+
+// Navigation: the theme marks a dropdown parent active only when the URL contains the
+// parent's own link, so "Research" lit up on Projects but not on Tools. Mark the parent
+// (and the matching entry) from the dropdown entries instead.
+(function () {
+  function norm(path) { return path.replace(/\/+$/, "") || "/"; }
+  var here = norm(location.pathname);
+  document.querySelectorAll(".navbar-item.has-dropdown").forEach(function (group) {
+    var parent = group.querySelector(".navbar-link");
+    var match = false;
+    group.querySelectorAll(".navbar-dropdown a.navbar-item").forEach(function (a) {
+      var on = norm(new URL(a.href, location.href).pathname) === here;
+      a.classList.toggle("is-active", on);
+      match = match || on;
+    });
+    if (parent) parent.classList.toggle("is-active", match);
+  });
+})();

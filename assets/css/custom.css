@@ -36,6 +36,8 @@
   max-width: 78ch;
   line-height: 1.65;
 }
+/* The homepage (the only page whose hero shows the logos) keeps full-width text */
+body:has(.hero img.logo) .section .content .column > p { max-width: none; }
 .section .content h1:not(.title) {
   font-size: 1.6rem;
   font-weight: 500;
@@ -282,3 +284,57 @@ section[class*="-courses"] { margin-top: 0 !important; margin-bottom: 2.5rem !im
 }
 .footer .buttons.is-centered { margin-top: 0.5rem !important; margin-bottom: 1rem !important; }
 .footer .buttons .button.is-medium { font-size: 1rem; }
+
+/* ---------- Navigation dropdowns ----------
+ * The theme keeps dropdowns white in dark mode; use the dark surface colours. */
+@media (min-width: 1024px) {
+  [data-theme='dark'] .navbar-dropdown {
+    background: var(--color-bg-surface);
+    border-top-color: var(--color-border);
+  }
+  [data-theme='dark'] .navbar-dropdown a.navbar-item:not(.is-active) { color: var(--color-text-primary); }
+  [data-theme='dark'] .navbar-dropdown a.navbar-item:not(.is-active):hover { background: rgba(255,255,255,0.06); }
+}
+
+/* ---------- Homepage research graph (assets/js/d3Graph.js) ---------- */
+#d3jsGraph { margin: 1.5rem 0 0.5rem; }
+#d3jsGraph svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+#d3jsGraph .d3graph-node-label { font-size: 1em; }
+/* a halo in the page colour keeps labels readable where lines pass behind them */
+#d3jsGraph .d3graph-node-label {
+  paint-order: stroke;
+  stroke: var(--color-bg-page);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+#d3jsGraph .d3graph-node.is-link { cursor: pointer; outline: none; }
+#d3jsGraph .d3graph-node circle { transition: stroke-width 0.15s; }
+#d3jsGraph .d3graph-node.is-link:hover circle,
+#d3jsGraph .d3graph-node.is-link:focus-visible circle { filter: drop-shadow(0 0 6px var(--color-accent)); }
+#d3jsGraph .d3graph-node.is-link:hover .d3graph-node-label,
+#d3jsGraph .d3graph-node.is-link:focus-visible .d3graph-node-label { font-weight: 600; }
+/* hovering a node fades everything that is not connected to it */
+#d3jsGraph .d3graph-node,
+#d3jsGraph line { transition: opacity 0.15s; }
+#d3jsGraph svg.has-focus .d3graph-node:not(.is-near) { opacity: 0.4; }
+#d3jsGraph svg.has-focus line:not(.is-near) { opacity: 0.35; }
+#d3jsGraph svg.has-focus line.is-near { stroke: var(--color-text-primary); stroke-opacity: 0.9; }
+
+.d3graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.4rem;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+.d3graph-legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.d3graph-legend i {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 3px solid;
+  border-radius: 50%;
+}
+.d3graph-legend-hint { flex-basis: 100%; justify-content: center; text-align: center; font-style: italic; }

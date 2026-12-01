@@ -12,4 +12,5 @@ At **Applied Cryptography (ALEPH &alefsym;)** we match cutting-edge cryptography
 
 Our current research topics of main interest are represented below — click on a topic for more details.
 
+<div id="d3jsGraph"></div>
 <script type="module" src="/assets/js/d3Graph.js"></script>

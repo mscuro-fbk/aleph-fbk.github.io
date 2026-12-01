@@ -27,7 +27,7 @@ show_sidebar: false
 </style>
 
 <div class="columns is-multiline collaborations resources-list">
-    {% if content %}
+    {% assign intro = content | strip %}{% if intro != "" %}
         <div class="column is-12">
             {{ content }}
         </div>

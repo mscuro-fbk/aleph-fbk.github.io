@@ -1,11 +1,6 @@
-- name: Collaborations
-  link: /collaborations/
-- name: Dissemination
-  link: /dissemination/
-- name: Events
-  link: /events/
-# - name: News
-#   link: /news/
+# Top navigation. "Home" is added by the theme. Items with a dropdown open on hover
+# (desktop) and are listed expanded in the mobile menu; the parent link goes to the
+# first entry. assets/js/custom.js highlights a parent when one of its pages is open.
 - name: People
   link: /people/
   dropdown:
@@ -15,14 +10,30 @@
       link: /people/
     - name: Former Members
       link: /people/former
-- name: Projects
-  link: /projects/
 - name: Publications
   link: /publications/
-- name: Resources
-  link: /resources/
-- name: Teaching
+- name: Research
+  link: /projects/
+  dropdown:
+    - name: Projects
+      link: /projects/
+    - name: Tools
+      link: /tools/
+    - name: Resources
+      link: /resources/
+- name: Activities
   link: /teaching/
+  dropdown:
+    - name: Teaching
+      link: /teaching/
+    - name: Events
+      link: /events/
+    - name: Dissemination
+      link: /dissemination/
+    - name: Collaborations
+      link: /collaborations/
+# - name: News
+#   link: /news/
 # - name: Internships and Theses
 #   link: /offers/
 #   dropdown:
@@ -30,5 +41,3 @@
 #       link: /offers/
 #     - name: Past Calls
 #       link: /offers/past
-- name: Tools
-  link: /tools/
