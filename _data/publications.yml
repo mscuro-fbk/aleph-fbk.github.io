@@ -710,3 +710,23 @@
     - PrivacyEnhancingCryptography
     - VerifiableCredentials
     - ZKP
+
+- id: SECSAC2026
+  #id_iris:                  # ID of the publication in FBK IRIS (e.g., "324208") (optional)
+  title: Cryptographic Token Chaining for Multi-Domain Cloud Workload Authentication and Provenance
+  authors:                  # Authors of the publication (create a new line for each author)
+    - AmirSharif
+    - ZahraEbadiAnsaroudi
+    - StefanoBerlato
+    - GiadaSciarretta
+    - RobertoCarbone
+    - SilvioRanise
+  tags:
+    - CloudComputing
+    - SymbolicModelVerification
+  abstract: >               
+    Modern cloud native applications run across multiple do- mains and rely on distributed workloads. These systems require verifiable identity and delegation provenance. Simply forwarding standard bearer tokens is not enough, as it leaves multi-hop workflows open to impersonation and replay attacks. To eliminate reliance on static cre- dentials, we present a standards-based Workload-to- Workload (W2W) architecture that leverages emerging IETF WIMSE drafts, OAuth transaction token, and OAuth token chaining to dynamically provision cryp- tographically bound credentials and enforce scope at- tenuation. Formal verification in Tamarin proves that our protocol guarantees injective agreement against im- personation and replay, even under workload collusion, while comparative evaluation confirms comprehensive security coverage over legacy baselines.   
+  destination: SECSAC2026
+  isALEPH: true
+  year: 2026
+  #doi:                # doi (e.g., 10.1145/3320269.3384767)

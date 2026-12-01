@@ -367,6 +367,16 @@
   startDate: "2026-10-25"
   endDate: "2026-10-27"
 
+- id: SECSAC2026
+  name: 42nd ACM/SIGAPP Symposium On Applied Computing
+  proceedings: Proceedings of the 42nd ACM/SIGAPP Symposium on Applied Computing
+  acronym: SEC(at)SAC 2027
+  url: https://www.sigapp.org/sac/sac2027/
+  type: conference
+  location: Gwangju, South Korea
+  startDate: "2027-04-05"
+  endDate: "2027-04-09"
+
 - id: WPES2026
   name: 25th Workshop on Privacy in the Electronic Society
   acronym: WPES 2026
@@ -375,6 +385,5 @@
   location: The Hague, The Netherlands
   startDate: "2026-11-15"
   endDate: "2026-11-15"
-
 
 # PLEASE KEEP ALPHABETICAL ORDER BY ID (IN CASE OF CONFERENCES, WITHIN YEARS)

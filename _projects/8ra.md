@@ -34,6 +34,8 @@ publications:                   # List of IDs of related publications
     - SACMAT2025CRYPTOAC
     - OSVS2025CRYPTOAC
     - JISA2025CRYPTOAC
+    - ICDS2026
+    - SECSAC2026
 
 #theses:                         # List of IDs of related theses
 #    - 
@@ -56,6 +58,7 @@ people:                         # List of IDs of related people
     - FedericaZanetti
     - GiacomoBrandi
     - GiuliaCavicchioni
+    - StefanoBerlato
 
 #images:                         # Repeat the following structure to add more images
 #    - title:                    # Title of the image

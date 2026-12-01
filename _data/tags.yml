@@ -138,6 +138,12 @@
   color: "#009E73"
   icon: users-gear
 
+- id: SymbolicModelVerification
+  text: "Symbolic Model Verification"
+  kind: technique
+  color: "#009E73"
+  icon: check-double
+
 - id: ThreatModelling
   text: "Threat Modelling and Risk Assessment"
   kind: technique
