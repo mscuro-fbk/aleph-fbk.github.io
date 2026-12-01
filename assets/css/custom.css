@@ -246,3 +246,39 @@ a:hover > .card.enterprise { transform: translateY(-2px); }
   font-size: 0.92rem;
   line-height: 1.45;
 }
+
+/* ---------- People cards ----------
+ * Five cards per row leave ~200px per name; a slightly smaller name keeps most
+ * "First Last" on one line, and the role/thesis lines get quieter. */
+.card.person .card-content .title {
+  font-size: 1.08rem;
+  line-height: 1.3;
+  margin-bottom: 0.35rem !important;
+  text-wrap: balance;
+}
+.card.person .card-content .subtitle { font-size: 0.88rem; line-height: 1.4; }
+.card.person .card-content .subtitle.thesis,
+.card.person .card-content .subtitle.topic { font-size: 0.82rem; }
+
+/* ---------- Teaching ----------
+ * The layout prints an h1 "Courses" right under the "Teaching" title band; the
+ * level sections (Bachelor's and Master's, PhD, Other) already say it. */
+.column:has(> section[class*="-courses"]) > h1:first-child { display: none; }
+section[class*="-courses"] { margin-top: 0 !important; margin-bottom: 2.5rem !important; }
+
+/* ---------- Footer ----------
+ * Same content, less height: smaller logos, tighter blocks, quieter fine print. */
+.footer { padding: 2.5rem 1.5rem 2rem; }
+.footer img.logo { max-height: 64px; width: auto; }
+.footer .column.is-hidden-mobile { display: flex; align-items: flex-start; justify-content: center; }
+.footer .content.is-small { margin-bottom: 0.9rem !important; }
+.footer .company-data,
+.footer .content-manager { line-height: 1.5; }
+.footer .disclaimer p {
+  max-width: 60ch;
+  margin: 0 auto;
+  font-size: 0.68rem;
+  color: var(--color-text-secondary);
+}
+.footer .buttons.is-centered { margin-top: 0.5rem !important; margin-bottom: 1rem !important; }
+.footer .buttons .button.is-medium { font-size: 1rem; }
