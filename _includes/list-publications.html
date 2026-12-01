@@ -1,0 +1,130 @@
+{% assign allowFiltering = include.allowFiltering | default: false %}
+{% assign show_tags = site.show_publication_tags | default: false %}
+{% assign sort_by = include.sort_by | default: "title" %}
+{% assign source = include.source %}
+
+{% assign sort_natural = true %}
+{% if include.sort_natural == false %}
+    {% assign sort_natural = false %}
+{% endif %}
+
+{% assign sort_reverse = false %}
+{% if include.sort_reverse == true %}
+    {% assign sort_reverse = true %}
+{% endif %}
+
+{% if source and source.size > 0 %}
+{% assign publications = "" | split: "" %}
+{% for item in source %}
+    {% if item.id %}
+        {% assign match = site.data.publications | where: "id", item.id | first %}
+    {% else %}
+        {% assign match = site.data.publications | where: "id", item | first %}
+    {% endif %}
+    {% if match %}
+        {% assign publications = publications | push: match %}
+    {% endif %}
+{% endfor %}
+
+{% if sort %}
+    {% if sort != "none" %}
+        {% if sort_natural %}
+            {% assign publications = publications | sort_natural: sort_by %}
+        {% else %}
+            {% assign publications = publications | sort: sort_by %}
+        {% endif %}
+        {% if sort_reverse %}
+            {% assign publications = publications | reverse %}
+        {% endif %}
+    {% endif %}
+{% else %}
+    {% assign publications = publications | sort: "year" | reverse %}
+{% endif %}
+
+<ul class="publications">
+    {%- for publication in publications -%}
+        {% assign authors = "" | split: "" %}
+        {%- if publication.authors -%}
+            {%- if publication.authors | first -%}
+                {% for author in publication.authors %}
+                    {% assign authorFromId = site.data.people | where: "id", author %}
+                    {% assign authorName = authorFromId[0]["name"] | append: " " | append: authorFromId[0]["surname"] %}
+                    {%- assign authors = authors | push: authorName -%}
+                {% endfor %}
+            {% else %}
+                {% assign authorFromId = site.data.people | where: "id", publication.authors %}
+                {% assign authorName = authorFromId[0]["name"] | append: " " | append: authorFromId[0]["surname"] %}
+                {%- assign authors = authors | push: authorName -%}
+            {% endif %}
+        {%- endif -%}
+
+        {%- if authors.size > 0 -%}
+            {%- assign authorsString = authors | join: ", " -%}
+        {%- else -%}
+            {%- assign authorsString = nil -%}
+        {%- endif -%}
+
+        {%- if publication.destination -%}
+            {%- assign destinationFromId = site.data.destinations | where: "id", publication.destination -%}
+            {%- if destinationFromId.size > 0 -%}
+                {% assign destination = destinationFromId[0] -%}
+            {%- else -%}
+                {% assign destination = "" -%}
+            {%- endif -%}
+        {%- endif -%}
+        {%- capture destinationString -%}
+            {%- if destination -%}In: <i>{% if destination.proceedings %}{{ destination.proceedings }}{% else %}{{ destination.name }}{% endif %}{%- if destination.acronym %} ({{ destination.acronym }}){%- endif -%}</i>{%- if publication.destinationAddon -%}, {{ publication.destinationAddon }}{%- endif -%}{%- endif -%}
+        {%- endcapture -%}
+        {%- assign linksArray = "" | split: "" -%}
+        {%- if publication.doi -%}
+            {%- assign string = '<a href="https://doi.org/' | append: publication.doi | append: '">DOI</a>' -%}
+            {%- assign linksArray = linksArray | push: string -%}
+        {%- endif -%}
+        {%- if publication.url -%}
+            {%- assign string = '<a href="' | append: publication.url | append: '">URL</a>' -%}
+            {%- assign linksArray = linksArray | push: string -%}
+        {%- endif -%}
+        {%- if publication.urlComplementary -%}
+            {%- assign string = '<a href="' | append: publication.urlComplementary | append:'">complementary material</a>' -%}
+            {%- assign linksArray = linksArray | push: string -%}
+        {%- endif -%}
+        {%- if publication.urlNews -%}
+            {%- assign string = '<a href="' | append: publication.urlNews | append: '">news</a>' -%}
+            {%- assign linksArray = linksArray | push: string -%}
+        {%- endif -%}
+        {%- if linksArray.size > 0 -%}
+            {%- assign linksString = linksArray | join: ", " | prepend: " (" | append: ")" -%}
+        {%- else -%}
+            {%- assign linksString = "" -%}
+        {%- endif -%}
+        {%- comment -%}
+            Local override of the theme's include: same data and same <li data-tags>
+            structure (the topic filter in theme.js relies on it), but the title comes
+            first, then authors, then venue and links.
+        {%- endcomment -%}
+        <li class="mb-4 pub" data-tags="{{ publication.tags | join: "|" }}">
+            <span class="pub-title">{{ publication.title }}</span>
+            {% if authorsString %}<span class="pub-authors">{{ authorsString }}</span>{% endif %}
+            <span class="pub-venue">{{ destinationString }}{{ linksString }}</span>
+            {% if publication.awards %}<span class="pub-awards">Awards: {{ publication.awards }}</span>{% endif %}
+            {% if publication.tags and show_tags %}
+                <span class="pub-tags">
+                {%- for tagID in publication.tags -%}
+                    {% assign tag = site.data.tags | where: "id", tagID %}
+                    {% if tag.size == 0 %}
+                        {% assign tagText = "TAG NOT FOUND | CHECK tags.yaml" %}
+                    {%- else -%}
+                        {% assign tagText = tag[0].text %}
+                    {% endif %}
+                    <span class="tag tag-{{ tagID }}" style="background-color: {{ tag[0].color }};">
+                        <b>
+                            {{ tagText }}
+                        </b>
+                    </span>
+                {%- endfor -%}
+                </span>
+            {%- endif -%}
+        </li>
+    {% endfor %}
+</ul>
+{% endif %}
