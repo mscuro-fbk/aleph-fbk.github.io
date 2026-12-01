@@ -29,6 +29,16 @@
   url: /vote-app-doc/
   urlCode: https://github.com/aleph-fbk/vote-app-doc
 
+# url is the PDF of a specific release: update it (version in two places) when a new
+# release is published.
+- id: hitchhikers-guide
+  name: "The Hitchhiker's Guide to Applied Cryptography"
+  nameAddon: Guide (PDF, v0.1.3)
+  description: 'A guided overview of relevant and current concepts in applied cryptography.'
+  logo: /assets/svg/material-design-icons/icons.svg#menu_book
+  url: https://github.com/aleph-fbk/The-Hitchhiker-s-Guide-to-Applied-Cryptography/releases/download/0.1.3/the_hitchhiker_s_guide_to_applied_cryptography_v0.1.3.pdf
+  urlCode: https://github.com/aleph-fbk/The-Hitchhiker-s-Guide-to-Applied-Cryptography
+
 - id: proof-system-gallery
   name: Proof System Gallery
   nameAddon: Age verification

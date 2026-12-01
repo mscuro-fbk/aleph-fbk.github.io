@@ -386,7 +386,7 @@
   tags:
     - PrivacyEnhancingCryptography
     - PostQuantumCryptography
-    - HomomorphicEncryption
+    - FunctionalEncryption
 
 - id: DCC 2025 MicheleBattagliola
   title: Security of fixed-weight repetitions of special-sound multi-round interactive

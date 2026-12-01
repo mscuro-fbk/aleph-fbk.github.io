@@ -108,6 +108,12 @@
   color: "#009E73"
   icon: signature
 
+- id: FunctionalEncryption
+  text: "Functional Encryption"
+  kind: technique
+  color: "#009E73"
+  icon: filter
+
 - id: HardwareBasedSecurity
   text: "Hardware-based Security"
   kind: technique
@@ -115,7 +121,7 @@
   icon: microchip
 
 - id: HomomorphicEncryption
-  text: "Homomorphic and Functional Encryption"
+  text: "Homomorphic Encryption"
   kind: technique
   color: "#009E73"
   icon: square-root-variable
