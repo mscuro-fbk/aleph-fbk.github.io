@@ -1,5 +1,6 @@
 ---
 title: Former People
+subtitle: People who have been part of the unit
 layout: page
 permalink: /people/former
 ---

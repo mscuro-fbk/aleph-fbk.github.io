@@ -1,5 +1,6 @@
 ---
 title: Publications
+subtitle: Peer-reviewed papers by ALEPH, newest first
 layout: page
 permalink: /publications/
 filter_tags: true

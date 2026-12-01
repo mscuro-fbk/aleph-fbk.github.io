@@ -1,0 +1,147 @@
+/*
+ * Site-level overrides for the fbk-cs-websites-theme.
+ * The theme links /assets/css/custom.css after its own stylesheets (theme _includes/head.html)
+ * and ships it empty, so this file only adds to or refines the theme.
+ * Colours come from the theme's CSS variables, so light and dark mode both work.
+ */
+
+/* ---------- Page header (hero) ----------
+ * The homepage keeps the large hero with the logos. Every other page gets a compact
+ * title band: page title, optional one-line subtitle. */
+.hero:not(:has(img.logo)) .hero-body {
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+}
+.hero:not(:has(img.logo)) .title {
+  font-size: 2.1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.hero:not(:has(img.logo)) .title:not(:last-child) { margin-bottom: 0.5rem !important; }
+.hero:not(:has(img.logo)) .subtitle {
+  margin-top: 0 !important;
+  font-size: 1.1rem;
+  opacity: 0.85;
+}
+.hero .subtitle:empty { display: none; }
+@media (max-width: 768px) {
+  .hero:not(:has(img.logo)) .hero-body { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .hero:not(:has(img.logo)) .title { font-size: 1.6rem; }
+  .hero:not(:has(img.logo)) .subtitle { font-size: 1rem; }
+}
+
+/* ---------- Reading width and headings ---------- */
+.section .content .column > p,
+.section .content blockquote p {
+  max-width: 78ch;
+  line-height: 1.65;
+}
+.section .content h1:not(.title) {
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
+}
+.section .content h1:not(.title):first-child { margin-top: 0.5rem; }
+.section .content h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+/* ---------- Publication lists (see _includes/list-publications.html) ---------- */
+.content ul.publications {
+  list-style: none;
+  margin-left: 0;
+  margin-top: 0.5rem;
+}
+.content ul.publications > li.pub {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  max-width: 78ch;
+  margin-bottom: 1.4rem !important;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--color-border);
+  transition: border-color 0.15s;
+}
+.content ul.publications > li.pub:hover { border-left-color: var(--color-accent); }
+.pub-title {
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+.pub-authors {
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+}
+.pub-venue,
+.pub-awards {
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+}
+.pub-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+.pub-tags .tag {
+  height: auto;
+  margin: 0 !important;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.7rem;
+  color: #2b2b2b;
+}
+.pub-tags .tag b { font-weight: 500; }
+
+/* Year headings on the Publications page (an h1 directly followed by a publication list) */
+.content h1:has(+ ul.publications) {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.content h1:has(+ ul.publications) small {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+/* Topic filter box */
+.filters {
+  border-radius: 8px;
+  padding: 1rem 1.1rem !important;
+}
+.filters h2 {
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.6rem !important;
+}
+.filters .filter-tag { font-size: 0.75rem; cursor: pointer; }
+.filters .filter-tag b { font-weight: 500; }
+
+/* ---------- Person pages: sidebar section titles ----------
+ * The theme draws dark text on a dark-grey bar; use a light label with a rule instead. */
+.single-fbkperson .additional-info-wrapper .section-title {
+  background: none !important;
+  color: var(--color-text-secondary) !important;
+  padding: 0 0 0.3rem !important;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Tables (Teaching) ---------- */
+.content table { font-size: 0.93rem; }
+.content table thead th {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary) !important;
+}
+.content table td { vertical-align: top; }

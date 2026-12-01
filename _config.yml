@@ -39,7 +39,7 @@ social:
 livereload: true
 primary-color: "#0068b4"
 show_publication_tags: true
-hide_hero: true
+hide_hero: false     # every page gets a title band; the homepage keeps the large one
 
 ## DO NOT MODIFY
 lang: en

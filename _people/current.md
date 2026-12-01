@@ -1,5 +1,6 @@
 ---
 title: People
+subtitle: The members of the Applied Cryptography research unit
 layout: page
 permalink: /people/
 ---
