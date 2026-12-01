@@ -88,14 +88,6 @@ body:has(.hero img.logo) .section .content .column > p { max-width: none; }
   gap: 0.3rem;
   margin-top: 0.35rem;
 }
-.pub-tags .tag {
-  height: auto;
-  margin: 0 !important;
-  padding: 0.1rem 0.5rem;
-  font-size: 0.7rem;
-  color: #2b2b2b;
-}
-.pub-tags .tag b { font-weight: 500; }
 
 /* Year headings on the Publications page (an h1 directly followed by a publication list) */
 .content h1:has(+ ul.publications) {
@@ -123,8 +115,6 @@ body:has(.hero img.logo) .section .content .column > p { max-width: none; }
   color: var(--color-text-secondary);
   margin-bottom: 0.6rem !important;
 }
-.filters .filter-tag { font-size: 0.75rem; cursor: pointer; }
-.filters .filter-tag b { font-weight: 500; }
 
 /* ---------- Person pages: sidebar section titles ----------
  * The theme draws dark text on a dark-grey bar; use a light label with a rule instead. */
@@ -320,21 +310,118 @@ section[class*="-courses"] { margin-top: 0 !important; margin-bottom: 2.5rem !im
 #d3jsGraph svg.has-focus line:not(.is-near) { opacity: 0.35; }
 #d3jsGraph svg.has-focus line.is-near { stroke: var(--color-text-primary); stroke-opacity: 0.9; }
 
-.d3graph-legend {
+/* paper-count badge on graph nodes */
+#d3jsGraph .d3graph-node-count circle { fill: var(--color-bg-page); stroke-width: 2px; }
+#d3jsGraph .d3graph-node-count text {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--color-text-primary);
+  stroke: none;
+}
+/* node highlighted from a link on the Publications page */
+#d3jsGraph .d3graph-node.is-pinned .d3graph-node-label { font-weight: 600; }
+#d3jsGraph .d3graph-node.is-pinned > circle { filter: drop-shadow(0 0 6px var(--color-accent)); }
+
+/* ---------- Publications: selected-topic banner (assets/js/custom.js) ---------- */
+.topic-banner {
+  margin-top: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--color-bg-surface);
+}
+.topic-banner[hidden] { display: none; }
+.topic-banner-main {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem 1.4rem;
-  margin-top: 0.75rem;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+}
+.topic-banner-title { font-size: 1.15rem; font-weight: 600; color: var(--color-text-primary); }
+.topic-banner-count { color: var(--color-text-secondary); }
+.topic-banner-map { font-size: 0.9rem; }
+.topic-banner-map::before { content: "\2190\00a0"; }
+.topic-banner-clear {
+  all: unset;
+  margin-left: auto;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.topic-banner-clear:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.topic-banner-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
   font-size: 0.85rem;
   color: var(--color-text-secondary);
 }
-.d3graph-legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
-.d3graph-legend i {
-  display: inline-block;
-  width: 0.9rem;
-  height: 0.9rem;
-  border: 3px solid;
-  border-radius: 50%;
+.topic-banner-related > span { margin-right: 0.3rem; }
+
+/* ---------- Topic tags (publication lists, filter, banner) ----------
+ * The theme fills tags with a pastel colour and small dark text, and fades unselected
+ * filter chips to 30%, which is hard to read. Here a tag is page-coloured with normal
+ * text, an outline and a dot in the tag's colour (from _data/tags.yml, set inline by
+ * the templates as background-color: the inset shadow covers the inside, so the colour
+ * only shows in the transparent border and, through `inherit`, in the dot).
+ * Selected filter chips are tinted with their colour (the page colour at 75% over it),
+ * so the text stays readable on light and dark colours alike. */
+.pub-tags .tag,
+.filters .filter-tag,
+.topic-banner-related .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: auto;
+  margin: 0 !important;
+  padding: 0.2rem 0.65rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 100px var(--color-bg-page);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--color-text-primary) !important;
+  text-decoration: none;
 }
-.d3graph-legend-hint { flex-basis: 100%; justify-content: center; text-align: center; font-style: italic; }
+.pub-tags .tag::before,
+.filters .filter-tag::before,
+.topic-banner-related .tag::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: inherit;
+}
+.pub-tags .tag b,
+.filters .filter-tag b { font-weight: 500; }
+.topic-banner-related .tag small { opacity: 0.7; }
+.topic-banner-related .tag:hover { box-shadow: inset 0 0 0 100px var(--color-bg-surface); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.filters > h2 { flex-basis: 100%; }
+.filters .filter-tag { cursor: pointer; transition: box-shadow 0.15s, opacity 0.15s; }
+.filters .filter-tag:hover { box-shadow: inset 0 0 0 100px var(--color-bg-surface); }
+.filters .filter-tag.filter-selected,
+.filters .filter-tag.filter-selected:hover {
+  box-shadow: inset 0 0 0 100px color-mix(in srgb, var(--color-bg-page) 75%, transparent);
+}
+.filters .filter-tag.filter-selected b { font-weight: 600; }
+.filters .filter-tag.filter-unselected { opacity: 0.6; }
+.filters .filter-tag.filter-unselected:hover { opacity: 1; }
+.filters-group {
+  flex-basis: 100%;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+@media (max-width: 768px) {
+  .filters:not(.is-open) .filters-group { display: none; }
+}
+/* lines between two topics (same publication) are secondary to area-topic lines */
+#d3jsGraph line.is-topics { stroke-dasharray: 3 4; stroke-opacity: 0.35; }

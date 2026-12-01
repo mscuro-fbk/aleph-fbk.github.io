@@ -18,7 +18,7 @@
   nameAddon: Knowledge base and atlas
   description: 'Companion to the article "The Odyssey of European Digital Sovereignty and a Knowledge Base to Orient Newcomers".'
   logo: /assets/svg/material-design-icons/icons.svg#travel_explore
-  url: /the-odyssey-of-european-digital-sovereignty/
+  url: /the-odyssey-of-european-digital-sovereignty/atlas/
   urlCode: https://github.com/aleph-fbk/the-odyssey-of-european-digital-sovereignty
 
 - id: vote-app
@@ -31,7 +31,7 @@
 
 - id: proof-system-gallery
   name: Proof System Gallery
-  nameAddon: Age verification, proof by proof
+  nameAddon: Age verification
   description: 'The age-verification protocols for the EU Digital Identity Wallet and the proof systems they are built on, with interactive diagrams and measurements.'
   logo: /assets/svg/resources/icons.svg#pi-cut
-  badge: In the making
+  badge: Coming soon

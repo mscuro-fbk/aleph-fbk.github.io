@@ -34,6 +34,10 @@
   isALEPH: false
   year: 2020
   doi: 10.1145/3320269.3384767
+  tags:
+    - AccessControl
+    - CloudComputing
+    - CAC
 
 - id: TOPS2020_2
   id_iris: 329068
@@ -48,6 +52,10 @@
   destination: TOPS
   isALEPH: false
   year: 2020
+  tags:
+    - AccessControl
+    - CloudComputing
+    - CAC
   
 ## 2021
 - id: SECRYPT2021_2
@@ -62,6 +70,10 @@
   destination: SECRYPT2021
   isALEPH: false
   year: 2021
+  tags:
+    - AccessControl
+    - CloudComputing
+    - CAC
   
 ## 2022
 - id: DBSEC2022
@@ -78,6 +90,10 @@
   isALEPH: false
   year: 2022
   doi: 10.1007/978-3-031-10684-2_14
+  tags:
+    - AccessControl
+    - IoT
+    - CAC
 
 - id: EVOTEID2022
   title: "Adaptation of an i-voting scheme to Italian Elections for Citizens Abroad"
@@ -92,13 +108,13 @@
   isALEPH: false
   year: 2022
   doi: 10.15157/diss/027
-  tags:                     
+  tags:
+    - EVoting
+    - DecentralizationOfTrust
+    - PrivacyEnhancingCryptography
     - ThresholdCryptography
     - ZKP
     - SMPC
-    - PrivacyEnhancingCryptography
-    - DecentralizationOfTrust
-    - EVoting
 
 # 2023
 - id: AppliedSciences2023
@@ -114,7 +130,7 @@
   isALEPH: true
   year: 2023
   doi: 10.3390/app13053372
-  tags:   
+  tags:
     - Cryptanalysis
   
 - id: EVOTEID2023
@@ -133,13 +149,10 @@
     This paper presents an architecture for an OAuth 2.0-based i-voting solution using a mobile native client in a variant of the Araújo-Traoré protocol. We follow a systematic approach by identifying relevant OAuth 2.0 specifications and best practices. Having defined our framework, we identify threats applicable to our proposed methodology and detail how our design mitigates them to provide a safer i-voting process.
   destination: EVOTEID2023
   doi: 10.18420/e-vote-id2023_04
-  tags:                     
-    - ThresholdCryptography
-    - ZKP
-    - SMPC
-    - PrivacyEnhancingCryptography
-    - DecentralizationOfTrust
+  tags:
     - EVoting
+    - DigitalIdentity
+    - ThreatModelling
     
 - id: SECRYPT2023
   id_iris: 338307
@@ -151,17 +164,18 @@
     - MarioScuro
     - AmirSharif
     - AlessandroTomasi 
-  tags:                     
-    # - VerifiableCredentials
-    # - SelectiveDisclosure
-    - ZKP
-    - PrivacyEnhancingCryptography
   abstract: >
     Verifiable credentials are a digital analogue of physical credentials. Their authenticity and integrity are protected by means of cryptographic techniques, and they can be presented to verifiers to prove claims about the holder of the credential itself. One way to preserve privacy during presentation consists in selectively disclosing the attributes in a credential. In this paper we present the most widespread cryptographic mechanisms used to enable selective disclosure of attributes, describing their structure and comparing them in terms of performance, size of the associated verifiable presentations, and the ability to produce predicate proofs and unlinkable presentations.
   destination: SECRYPT2023
   isALEPH: true
   year: 2023
   doi: 10.5220/0012084000003555
+  tags:
+    - DigitalIdentity
+    - PrivacyEnhancingCryptography
+    - VerifiableCredentials
+    - ZKP
+    - DigitalSignatures
 
 - id: TCS 2023 PaoloD'Arco
   title: 'Multi-stage Proof-of-Works: Properties and vulnerabilities'
@@ -175,7 +189,8 @@
   isALEPH: true
   destinationAddon: Volume 976
   tags:
-  - DecentralizationOfTrust
+    - DecentralizationOfTrust
+    - Blockchain
 
 ## 2024
 
@@ -189,15 +204,6 @@
     - ChiaraSpadafora
     - AlessandroTomasi
     - SilvioRanise
-  tags:
-    #- ThresholdCryptography
-    #- ZKP
-    #- SMPC
-    #- PrivacyEnhancingCryptography
-    - EVoting
-    - DecentralizationOfTrust
-    - ThreatModelling
-    - RiskAnalysis
   abstract: >
     Electronic voting holds the potential to increase voter participation and streamline election processes, but its broad use is limited by many challenges, e.g., ensuring system security and usability. One of the most difficult threats to counter is coercion; i.e., the ability to monitor and force voters' actions. This paper proposes a methodology to assess an e-voting system's resistance to coercion by gathering the security properties that an e-voting solution should offer from both academia and regulation, and adapting the Microsoft STRIDE and LINDDUN threats and the OWASP Risk Rating Technologies to the e-voting scenario.
   destination: CRISIS2024
@@ -205,6 +211,9 @@
   year: 2024
   doi: 10.1007/978-3-031-89350-6_30
   urlComplementary: /complementary/CRISIS2024EVOTE/CRISIS2024EVOTE
+  tags:
+    - EVoting
+    - ThreatModelling
   
 - id: CRISIS2024Wallet
   #id_iris: 
@@ -215,14 +224,15 @@
     - GiadaSciarretta
     - MajidMollaeefar
     - SilvioRanise
-  tags:
-    - ThreatModelling
   abstract: >
     Electronic voting holds the potential to increase voter participation and streamline election processes, but its broad use is limited by many challenges, e.g., ensuring system security and usability. One of the most difficult threats to counter is coercion; i.e., the ability to monitor and force voters' actions. This paper proposes a methodology to assess an e-voting system's resistance to coercion by gathering the security properties that an e-voting solution should offer from both academia and regulation, and adapting the Microsoft STRIDE and LINDDUN threats and the OWASP Risk Rating Technologies to the e-voting scenario.
   destination: CRISIS2024
   isALEPH: true
   year: 2024
   doi: 10.1007/978-3-031-89350-6_6
+  tags:
+    - DigitalIdentity
+    - ThreatModelling
   
 - id: EVOTEID2024
   isALEPH: true
@@ -238,6 +248,7 @@
   doi: 10.18420/e-vote-id2024_05
   tags:
     - EVoting
+    - Usability
 
 - id: ICIN2024MOMO
   id_iris: 346387
@@ -247,17 +258,16 @@
     - SilvioCretti
     - DomenicoSiracusa
     - SilvioRanise
-  tags:
-    - CAC
-    - CloudComputing
-    - IoT
-    - PrivacyEnhancingCryptography
   abstract: >               # Abstract (optional)
     We (devise and) demonstrate the benefits of a methodology and a toolset for orchestrating Cloud-native applications to balance the minimization of risks due to the presence of security threats and the achievement of service performance requirements — expressed on, e.g., computational resources, network throughput and latency. The demo proves the effectiveness of the methodology in orchestrating a set of microservices implementing a prominent Cooperative, Connected and Automated Mobility (CCAM) service.    
   destination: ICIN2024
   isALEPH: true
   year: 2024
   doi: 10.1109/ICIN60470.2024.10494482
+  tags:
+    - CloudComputing
+    - IoT
+    - ThreatModelling
 
 - id: JISA 2024 AndreaFlamini
   id_iris: 347387
@@ -275,8 +285,11 @@
   isALEPH: true
   destinationAddon: Volume 83
   tags:
-  - PrivacyEnhancingCryptography
-  - ZKP
+    - DigitalIdentity
+    - PrivacyEnhancingCryptography
+    - VerifiableCredentials
+    - ZKP
+    - DigitalSignatures
   
 - id: JMC 2024 MarcoCalderini
   title: Searchable encryption with randomized ciphertext and randomized keyword search
@@ -299,9 +312,9 @@
     \ secure in the multi-user setting with a stronger security, i.e., with <jats:italic>multi-trapdoor</jats:italic>.</jats:p>"
   destinationAddon: Volume 18, Issue 1
   tags:
-  - CAC
-  - CloudComputing
-  - PrivacyEnhancingCryptography
+    - CloudComputing
+    - PrivacyEnhancingCryptography
+    - SearchableEncryption
 
 - id: SECRYPT2024 RiccardoGermenia
   title: 'Automating Compliance for Improving TLS Security Postures: An Assessment of Public Administration Endpoints'
@@ -317,7 +330,7 @@
   doi: 10.5220/0012764700003767
   isALEPH: true
   tags:
-  - CloudComputing
+    - Compliance
   
 - id: OSVS2024CRYPTOAC
   id_iris: 350627
@@ -329,17 +342,16 @@
     - SilvioCretti
     - PietroDeMatteis
     - RobertoCarbone
-  tags:
-    - AccessControl
-    - CAC
-    - CloudNative
-    - DecentralizationOfTrust
   abstract: >
     The characteristics of cloud native applications — like the inherent decentralization, the intricate threat model, and the presence of highly dynamic and interconnected microservices — bring forth a number of challenges to the security of the (often sensitive) data exchanged in cloud native applications. Besides, data security is not absolute, and its achievement must be mindful of relevant performance and usability aspects (e.g., minimal overhead, transparency, automation, interoperability with external services). In this work-in-progress paper, we discuss the use of Cryptographic Access Control (CAC) in sidecar proxies as a means to guarantee End-to-End (E2E) protection — in terms of confidentiality and integrity — for communications in cloud native applications, as well as usability and adaptable performance.
   destination: OSVS2024
   isALEPH: true
   year: 2024
   doi: 10.1109/EuroSPW61312.2024.00086
+  tags:
+    - AccessControl
+    - CloudComputing
+    - CAC
   
 - id: SECRYPT2024 RiccardoLongo
   title: 'Amun: Securing E-Voting Against Over-the-Shoulder Coercion'
@@ -351,9 +363,9 @@
   doi: 10.5220/0012786800003767
   isALEPH: true
   tags:
-  - PrivacyEnhancingCryptography
-  - ZKP
-  - EVoting
+    - EVoting
+    - PrivacyEnhancingCryptography
+    - ZKP
   
 ## 2025
 
@@ -372,8 +384,9 @@
   doi: 10.1109/fllm67465.2025.11391241
   isALEPH: true
   tags:
-  - PostQuantumCryptography
-  - SecAgg
+    - PrivacyEnhancingCryptography
+    - PostQuantumCryptography
+    - HomomorphicEncryption
 
 - id: DCC 2025 MicheleBattagliola
   title: Security of fixed-weight repetitions of special-sound multi-round interactive
@@ -389,8 +402,10 @@
   doi: 10.1007/s10623-025-01686-w
   isALEPH: true
   tags:
-  - PostQuantumCryptography
-  - ZKP
+    - Cryptanalysis
+    - PostQuantumCryptography
+    - ZKP
+    - DigitalSignatures
 
 - id: DCC 2025 MicheleBattagliola_2
   title: Extensible decentralized secret sharing and application to Schnorr signatures
@@ -405,7 +420,9 @@
   isALEPH: true
   abstract: "Starting from links between Coding Theory and Secret Sharing Schemes, we develop an extensible and decentralized version of Shamir Secret Sharing, that allows the addition of new users after the initial share distribution. On top of it we design a totally decentralized (t,n)-threshold Schnorr signature scheme that needs only t users online during the key generation phase, while the others join later. Under standard assumptions we prove our scheme secure against adaptive malicious adversaries. Furthermore, we show how our security notion can be strengthened when considering a rushing adversary. Using a classical game-based argument, we prove that if there is an adversary capable of forging the scheme with non-negligible probability, then we can build a forger for the centralized Schnorr scheme with non-negligible probability."
   tags:
-  - ThresholdCryptography
+    - DecentralizationOfTrust
+    - ThresholdCryptography
+    - DigitalSignatures
   
 - id: EURASIP J. on Info. Security 2025 ZahraEbadiAnsaroudi
   title: 'Navigating secure storage requirements for EUDI Wallets: a review paper'
@@ -430,7 +447,9 @@
     \ solutions in terms of their feasibility and integration potential."
   destinationAddon: Volume 2025, Issue 1
   tags:
-  - ThreatModelling
+    - DigitalIdentity
+    - Compliance
+    - HardwareBasedSecurity
 
 - id: HCII25
   title: 'E-Voting with Confidence: Usability Challenges in Manual Integrity Checks'
@@ -443,9 +462,10 @@
   year: 2025
   doi: 10.1007/978-3-031-92840-6_9
   isALEPH: true
-#  abstract: ""
   tags:
-  - EVoting
+    - EVoting
+    - Usability
+#  abstract: ""
 
 - id: JISA2025CRYPTOAC
   id_iris: 361527
@@ -454,14 +474,15 @@
     - StefanoBerlato
     - RobertoCarbone
     - SilvioRanise
-  tags:
-    - AccessControl
   abstract: >
     While the security analysis of Access Control (AC) policies has received a lot of attention, the same cannot be said for their enforcement. As applications become more distributed, centralized services a bottleneck, and legal compliance constraints stricter (e.g., the problem of honest but curious Cloud providers in the light of privacy regulations), the fine-tuning of AC enforcement mechanisms is likely to become more and more important. This is especially true in scenarios where the quality of service may suffer from computationally heavy security mechanisms and low latency is a prominent requirement. As a first step towards a principled approach to fine-tune AC enforcement mechanisms, this paper introduces a methodology providing the means to measure the performance of such mechanisms through the simulation of realistic scenarios. To do so, we base our methodology on Business Process Model and Notation (BPMN) workflows — that provide for an appropriate abstraction of the sequences of requests (e.g., access a resource, revoke a permission) sent toward AC enforcement mechanisms — to evaluate and compare the performance of different mechanisms. We implement our methodology and use it to evaluate three AC enforcement mechanisms representative of both traditional centralized — i.e., the Open Policy Agent (OPA) and the eXtensible Access Control Markup Language (XACML) — and decentralized AC — i.e., the CryptoAC tool.    
   destination: JISA
   isALEPH: true
   year: 2025
   doi: 10.1016/j.jisa.2025.104158
+  tags:
+    - AccessControl
+    - CAC
 
 - id: JNCA2025CRYPTOAC
   id_iris: 360827
@@ -471,18 +492,17 @@
     - UmbertoMorelli
     - RobertoCarbone
     - SilvioRanise
-  tags:
-    - AccessControl
-    - CAC
-    - CloudComputing
-    - DecentralizationOfTrust
-    - IoT
   abstract: >
     Internet of Things (IoT) applications increasingly rely on lightweight publish-subscribe protocols (e.g., MQTT) to exchange a considerable amount of sensitive data. However, such data are often threatened by external attackers, malicious insiders, and honest but curious Edge and Cloud providers. Typical security mechanisms — such as Transport Layer Security (TLS) or centralized data authorization management — may expose messages to intermediate nodes and fail to enforce Access Control (AC) policies without relying on (sometimes missing) fully trusted agents. Furthermore, when security mechanisms are in place, they should consider the trust assumptions (e.g., on the presence of certain attackers) and meet the performance goals (e.g., low latency, high scalability) relevant to the underlying scenario. In this paper, we propose a security mechanism based Cryptographic Access Control (CAC) that integrates decentralized AC enforcement with end-to-end protection (in terms of data confidentiality and integrity) for IoT applications employing publish-subscribe protocols. By building on previous work, we also formalize an optimization problem to strike the best possible balance between security and quality of service by fine-tuning the deployment of our security mechanism accordingly. We showcase the benefits of the optimization problem in three different scenarios for IoT applications: Remote Patient Monitoring, Cooperative Maneuvering, and Smart Lock. Finally, our open-source proof-of-concept named CryptoAC demonstrates the feasibility of our security mechanism: a thorough performance evaluation reveals that CryptoAC achieves higher scalability than TLS under multi-publisher workloads and a practical level of overhead for key management and policy updates.    
   destination: JNCA
   isALEPH: true
   year: 2025
   doi: 10.1016/j.jnca.2025.104246
+  tags:
+    - AccessControl
+    - IoT
+    - CloudComputing
+    - CAC
 
 - id: MJM 2025 MicheleBattagliola
   title: "A Revision of CROSS Security: Proofs and Attacks for Multi-Round Fiat\u2013\
@@ -499,8 +519,10 @@
   isALEPH: true
   destinationAddon: 'Volume 22, Issue 5'
   tags:
-  - Cryptanalysis
-  - PostQuantumCryptography
+    - Cryptanalysis
+    - PostQuantumCryptography
+    - ZKP
+    - DigitalSignatures
 
 - id: OSVS2025CRYPTOAC
   id_iris: 362647
@@ -511,18 +533,17 @@
     - MatteoBusi
     - RobertoCarbone
     - SilvioRanise
-  tags:
-    - AccessControl
-    - CAC
-    - CloudComputing
-    - CloudNative
-    - HardwareBasedSecurity
   abstract: >
     The possibility (and convenience) of storing and sharing data through the cloud entails a set of concerns to data security, such as the presence of external attackers, malicious insiders, and honest-but-curious cloud providers. Cryptographic Access Control (CAC) addresses these concerns but presents practical limitations, primarily due to the computational overhead of key management. In particular, user revocation (that is, revoking a user's access to encrypted data) often requires rotating those Data Encryption Keys (DEKs) to which the revoked user lost access — lest the revoked user might have cached them for future use. Moreover, new DEKs must be distributed to remaining authorized users and data re-encrypted. In this work-in-progress paper, we explore how Trusted Execution Environments (TEEs) may conceal cryptographic keys from users in CAC and improve efficiency in key management during user revocation.
   destination: OSVS2025
   isALEPH: true
   year: 2025
   doi: 10.1109/EuroSPW67616.2025.00076
+  tags:
+    - AccessControl
+    - CloudComputing
+    - CAC
+    - HardwareBasedSecurity
 
 - id: PrivCrypt25
   title: 'Enhancing E-Voting with Multiparty Class Group Encryption'
@@ -538,7 +559,11 @@
   abstract: >
     CHide is one of the most prominent e-voting protocols, which, while combining security and efficiency, suffers from having very long encrypted credentials. In this paper, starting from CHide, we propose a new protocol, based on multiparty Class Group Encryption (CGE) instead of discrete logarithm cryptography over known order groups, achieving a computational complexity of O(nr), for n votes and r voters, and using a single MixNet. The homomorphic properties of CGE allow for more compact credentials while maintaining the same level of security at the cost of a small slowdown in efficiency.
   tags:
-  - EVoting
+    - EVoting
+    - DecentralizationOfTrust
+    - PrivacyEnhancingCryptography
+    - HomomorphicEncryption
+    - ThresholdCryptography
 
 - id: SACMAT2025CRYPTOAC
   id_iris: 361127
@@ -549,16 +574,16 @@
     - RobertoCarbone
     - AdamJLee
     - SilvioRanise
-  tags:
-    - AccessControl
-    - CAC
-    - CloudComputing
   abstract: >
     Cryptographic Access Control (CAC) allows organizations to control cloud-hosted data sharing among users while preventing external attackers, malicious insiders, and honest-but-curious cloud providers from accessing the data. However, CAC entails an overhead often impractical for real-world scenarios due to the many cryptographic computations involved. Hence, we put forth a hybrid Access Control (AC) scheme — combining CAC and (traditional) centralized AC — that considers trust assumptions (e.g., on users) and data protection requirements of the underlying scenario on a case-by-case basis to reduce the number of cryptographic computations to execute in CAC. Besides, we design a consistency check to ensure the correctness and safety properties of the enforcement of the hybrid AC scheme, provide a proof-of-concept implementation in Prolog, and conduct a preliminary experimental evaluation.
   destination: SACMAT2025
   isALEPH: true
   year: 2025
   doi: 10.1145/3734436.3734452
+  tags:
+    - AccessControl
+    - CloudComputing
+    - CAC
   
 - id: SECRYPT2025 RiccardoGermenia
   title: Comparison of Credential Status Mechanisms for the Digital Wallet Ecosystem
@@ -573,7 +598,9 @@
   doi: 10.5220/0013635500003979
   isALEPH: true
   tags:
-  - CloudComputing
+    - DigitalIdentity
+    - PrivacyEnhancingCryptography
+    - VerifiableCredentials
 
 - id: SECRYPT2025 RiccardoLongo
   title: 'MK-SEAC: Multi-Keyword Searchable Encryption with Access Control'
@@ -586,10 +613,11 @@
   doi: 10.5220/0013529200003979
   isALEPH: true
   tags:
-  - AccessControl
-  - CAC
-  - CloudComputing
-  - PrivacyEnhancingCryptography
+    - AccessControl
+    - CloudComputing
+    - PrivacyEnhancingCryptography
+    - SearchableEncryption
+    - CAC
   
 - id: ssr2025 ClaudioForoncelli_BA
   title: "Towards Cryptography Bill of Materials Compliance"
@@ -606,7 +634,8 @@
   doi: 10.1007/978-3-032-19567-8_10
   isALEPH: True
   tags:
-  - PostQuantumCryptography
+    - Compliance
+    - PostQuantumCryptography
 
 ## 2026
 
@@ -621,8 +650,8 @@
   doi: 10.1007/s12095-026-00876-0
   isALEPH: true
   tags:
-  - Cryptanalysis
-  - PostQuantumCryptography
+    - Cryptanalysis
+    - PostQuantumCryptography
 
 - id: ACSW2026
   id_iris: 373007
@@ -633,18 +662,17 @@
   - AlessandroTomasi
   - SilvioRanise
   - FlorianHahn
-  tags:
-    - AccessControl
-    - CAC
-    - DecentralizationOfTrust
-    - IoT
-    - PrivacyEnhancingCryptography
   abstract: >
     The current standards for Intelligent Transport Systems (ITSs) by the European Telecommunications Standards Institute (ETSI) rely heavily on Public Key Infrastructures (PKIs) and pseudonym-based digital certificates to provide message authenticity and user privacy in vehicular communications. Although effective, this approach introduces substantial complexity due to heavy certificate management and network overhead, particularly in cases of dense traffic. To simplify certificate management without sacrificing interoperability, this paper proposes a standard-compatible redesign of (part of) ETSI's authentication and authorization lifecycle that replaces pseudonym-based certificates with Group Signatures (GSs). Our redesign preserves the separation of duties between Enrollment Authorities (EAs) and Authorization Authorities (AAs), balancing authenticity, unlinkability, non-repudiation, and limited anonymity. Also, we implement a proof-of-concept within the open-source C2C-Common platform using IBM's libgroupsig library. Our benchmarks show that our redesign introduces substantial yet improvable signing and verification overheads — 3.7x and 10x, respectively — while maintaining comparable message sizes. Finally, we discuss a further ETSI-compatible extension with Attribute-Based Encryption (ABE) to introduce fine-grained access control aligned with ETSI's permission codes and C-Roads use cases.
   destination: ACSW2026
   isALEPH: true
   year: 2026
   doi: 10.1109/EuroSPW72509.2026.00052
+  tags:
+    - IoT
+    - PrivacyEnhancingCryptography
+    - AccessControl
+    - DigitalSignatures
 
 - id: ICDS2026
   #id_iris:                  # ID of the publication in FBK IRIS (e.g., "324208") (optional)
@@ -654,13 +682,13 @@
     - LiviaMarini
     - GiovanniCorti
     - SilvioRanise
-  tags:                     
-    - DigitalSovereignty
   abstract: >               
     European digital sovereignty lies at the centre of many legal, industrial, and technological initiatives launched by the European Commission (EC). Yet, information about these initiatives is scattered, and newcomers may struggle to grasp the bigger picture. This paper offers a primer to help newcomers understand the evolution of European digital sovereignty, discover and correlate key strategic initiatives via an open knowledge base, and recognize the challenges still ahead.    
   destination: ICDS2026
   isALEPH: true
   year: 2026
+  tags:
+    - Compliance
   #doi:                # doi (e.g., 10.1145/3320269.3384767)
 
 - id: WPES26
@@ -678,5 +706,7 @@
   doi: 10.1145/3847192.3847376
   isALEPH: true
   tags:
-  - PrivacyEnhancingCryptography
-  - ZKP
+    - DigitalIdentity
+    - PrivacyEnhancingCryptography
+    - VerifiableCredentials
+    - ZKP

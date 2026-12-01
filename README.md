@@ -179,9 +179,13 @@ To display a menu on the right part of the page (e.g., to link other subpages) y
 
 
 ### Topics linked to the graph in the homepage
-The graph of topics in the homepage is created starting from the information in the [**d3Graph JSON file**](./assets/json/d3Graph.json). To create a new topic, subtopic or link between topics, replicate the data structures in the [**d3Graph JSON file**](./assets/json/d3Graph.json). 
+The graph in the homepage is built from the publication tags, so it never needs editing by hand:
 
-The code to render the graph is in the [**d3Graph JavaScript file**](./assets/js/d3Graph.js); please do not modify this file.
+- every tag in the [**tags file**](./_data/tags.yml) that at least one publication uses is a node. Areas are the broad lines of work: where it is applied (`kind: application`, e.g. E-Voting) or the research line it belongs to (`kind: research`, e.g. Access Control); they are the big vermillion and blue nodes. Topics (`kind: technique`) are the specific techniques or methods, the small green nodes (Okabe-Ito colours). Every publication should have at least one area. The `icon` and the optional `page` of a tag set the node's icon and the page it opens; without a `page`, a node opens the Publications page filtered on that tag;
+- two tags are joined by a line when at least one publication carries both (lines between two areas are not drawn);
+- the size of a node and the number on it show how many publications have that tag (ALEPH publications from 2018 on, as listed on the Publications page): the area of the circle is proportional to that number, on the same scale for areas and topics.
+
+To add a topic, add it to the [**tags file**](./_data/tags.yml) (the file explains the fields) and tag the relevant publications in the [**publications file**](./_data/publications.yml). The data is collected by [`assets/json/research-graph.json`](./assets/json/research-graph.json) and drawn by [`assets/js/d3Graph.js`](./assets/js/d3Graph.js).
 
 
 

@@ -1,140 +1,169 @@
-# PLEASE KEEP ALPHABETICAL ORDER BY ID
-
+# Publication tags. They also define the research graph on the homepage
+# (assets/js/d3Graph.js builds it from this file and _data/publications.yml).
+#
+# Two kinds of tags, as in the graph:
+#   - areas: the broad lines of work. Big nodes on the graph. Every publication has
+#     at least one area.
+#       kind: application   (vermillion ring) where the work is applied,
+#                           e.g. E-Voting, Digital Identity, Regulation and Compliance
+#       kind: research      (blue ring)       the research line it belongs to,
+#                           e.g. Access Control, Cryptanalysis and Security Proofs
+#   - topics: the specific technique or method the work uses or studies.
+#       kind: technique     (green ring), the leaves of the graph
+# The three colours are from the Okabe-Ito colour-blind-safe palette.
+# Give a publication the areas it serves and the topics it uses; the graph draws an
+# edge between two tags whenever at least one publication carries both.
+#
+# KEEP THE ORDER: areas first, then topics, each alphabetical by text. The filter on
+# the Publications page lists tags in this order.
+#
 # ===== template for a new tag =====
-# - id:               # ID of the tag (e.g., ZKP)
-#   text:             # Text that will be printed (e.g., "Zero-Knowledge Proof")
-#   color:            # Color of the tag (e.g., "#6ad25b")
-#                     # run the Python code below to generate a neutral pastel color
-                      # -----
-                      # import random
-                      # red = (random.randint(0, 255) + 255) / 2
-                      # green = (random.randint(0, 255) + 255) / 2
-                      # blue = (random.randint(0, 255) + 255) / 2
-                      # hex_color = "#{:02x}{:02x}{:02x}".format(int(red), int(green), int(blue))
-                      # print(hex_color)
-                      # -----
-                      # see below for some colors already generated with the above script.
-                      # Check that each color is unique. Delete a color from the list below
-                      # after use:
-                      # #bfb7f6
-                      # #d7d6c7
-                      # #99bfd8
-                      # #f9d38a
-                      # #b1c6a7
-                      # #83ac93
-                      # #85cbfd
-                      # #aecacb
-                      # #a99c84
-                      # #9f82df
-                      # #f9fc95
-                      # #eccecc
-                      # #81d7cc
+# - id:      # ID used in publications.yml (e.g., ZKP)
+#   text:    # Printed name (e.g., "Zero-Knowledge Proofs")
+#   kind:    # application | research | technique
+#   color:   # the colour of its kind: application "#D55E00", research "#0072B2",
+#            # technique "#009E73"
+#   icon:    # graph icon: a symbol id in assets/svg/fontawesome-6.4.0/icons.svg
+#   page:    # optional: page the graph node opens instead of the filtered
+#            # publications (e.g., a topic page)
 
-
-
-
-# - id: ABE
-#   text: "Attribute-based Encryption"
-#   color: "#8abcbb"
-
-- id: AccessControl
-  text: "Access Control"
-  color: "#bca7a0"
-
-# - id: Blockchain
-#   text: "Blockchain Applications"
-#   color: "#a1baba"
-
-- id: CAC
-  text: "Cryptographic Access Control"
-  color: "#9397f0"
+# ===== Areas: applications =====
 
 - id: CloudComputing
   text: "Cloud Computing"
-  color: "#cbb4ea"
+  kind: application
+  color: "#D55E00"
+  icon: cloud
 
-- id: CloudNative
-  text: "Cloud Native"
-  color: "#c1cef0"
-
-- id: Cryptanalysis
-  text: "Cryptanalysis"
-  color: "#84ceb2"
-
-- id: DecentralizationOfTrust
-  text: "Decentralization of Trust"
-  color: "#adc3fe"
-
-# - id: DigitalIdentity
-#   text: "Digital Identity"
-#   color: "#dbbcec"
-
-- id: DigitalSovereignty
-  text: "Digital Sovereignty"
-  color: "#b2d1bf"
+- id: DigitalIdentity
+  text: "Digital Identity"
+  kind: application
+  color: "#D55E00"
+  icon: fingerprint
 
 - id: EVoting
   text: "E-Voting"
-  color: "#dbbcec"
-
-- id: HardwareBasedSecurity
-  text: "Hardware-based Security"
-  color: "#c3dccc"
-
-# - id: HomomorphicEncryption
-#   text: "Homomorphic Encryption"
-#   color: "#dbbcec"
+  kind: application
+  color: "#D55E00"
+  icon: check-to-slot
 
 - id: IoT
-  text: "Internet of Things"
-  color: "#c6ac8b"
+  text: "IoT and Mobility"
+  kind: application
+  color: "#D55E00"
+  icon: car-side
 
-- id: PostQuantumCryptography
-  text: "Post-Quantum Cryptography"
-  color: "#d9bec6"
+- id: Compliance
+  text: "Regulation and Compliance"
+  kind: application
+  color: "#D55E00"
+  icon: scale-balanced
+
+# ===== Areas: research =====
+
+- id: AccessControl
+  text: "Access Control"
+  kind: research
+  color: "#0072B2"
+  icon: key
+  page: /topics/AccessControl
+
+- id: Cryptanalysis
+  text: "Cryptanalysis and Security Proofs"
+  kind: research
+  color: "#0072B2"
+  icon: lock-open
+
+- id: DecentralizationOfTrust
+  text: "Decentralization of Trust"
+  kind: research
+  color: "#0072B2"
+  icon: circle-nodes
+  page: /topics/DecentralizationOfTrust
 
 - id: PrivacyEnhancingCryptography
   text: "Privacy Enhancing Cryptography"
-  color: "#e3e5d4"
+  kind: research
+  color: "#0072B2"
+  icon: user-shield
+  page: /topics/PrivacyEnhancingCryptography
 
-- id: RiskAnalysis
-  text: "Risk Analysis"
-  color: "#9b81ab"
+# ===== Topics: techniques =====
 
-# - id: SearchableEncryption
-#   text: "Searchable Encryption"
-#   color: "#dbbcec"
+- id: Blockchain
+  text: "Blockchain and Consensus"
+  kind: technique
+  color: "#009E73"
+  icon: cubes
 
-- id: SecAgg
-  text: "Secure Aggregation"
-  color: "#cd86d2"
+- id: CAC
+  text: "Cryptographic Access Control"
+  kind: technique
+  color: "#009E73"
+  icon: file-shield
 
-# - id: SelectiveDisclosure
-#   text: "Selective Disclosure"
-#   color: "#bd98dc"
+- id: DigitalSignatures
+  text: "Digital Signatures"
+  kind: technique
+  color: "#009E73"
+  icon: signature
+
+- id: HardwareBasedSecurity
+  text: "Hardware-based Security"
+  kind: technique
+  color: "#009E73"
+  icon: microchip
+
+- id: HomomorphicEncryption
+  text: "Homomorphic and Functional Encryption"
+  kind: technique
+  color: "#009E73"
+  icon: square-root-variable
+
+- id: PostQuantumCryptography
+  text: "Post-Quantum Cryptography"
+  kind: technique
+  color: "#009E73"
+  icon: atom
+
+- id: SearchableEncryption
+  text: "Searchable Encryption"
+  kind: technique
+  color: "#009E73"
+  icon: magnifying-glass
 
 - id: SMPC
   text: "Secure Multi-Party Computation"
-  color: "#ce8fc9"
-
-# - id: SymbolicModelVerification
-#   text: "Symbolic Model Verification"
-#   color: "#7fad88"
+  kind: technique
+  color: "#009E73"
+  icon: users-gear
 
 - id: ThreatModelling
-  text: "Threat Modelling"
-  color: "#81e3b8"
+  text: "Threat Modelling and Risk Assessment"
+  kind: technique
+  color: "#009E73"
+  icon: triangle-exclamation
 
 - id: ThresholdCryptography
   text: "Threshold Cryptography"
-  color: "#a5afb6"
+  kind: technique
+  color: "#009E73"
+  icon: puzzle-piece
 
-# - id: VerifiableCredentials
-#   text: "Verifiable Credentials"
-#   color: "#a8c1b2"
+- id: Usability
+  text: "Usability"
+  kind: technique
+  color: "#009E73"
+  icon: hand-pointer
+
+- id: VerifiableCredentials
+  text: "Verifiable Credentials"
+  kind: technique
+  color: "#009E73"
+  icon: id-card
 
 - id: ZKP
-  text: "Zero-Knowledge Proof"
-  color: "#dbbcec"
-
-# PLEASE KEEP ALPHABETICAL ORDER BY ID
+  text: "Zero-Knowledge Proofs"
+  kind: technique
+  color: "#009E73"
+  icon: eye-slash

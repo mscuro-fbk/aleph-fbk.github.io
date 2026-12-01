@@ -1,0 +1,25 @@
+---
+layout: null
+# Data for the homepage research graph (assets/js/d3Graph.js) and the topic banner on
+# the Publications page (assets/js/custom.js), generated from _data/tags.yml and
+# _data/publications.yml. Publications are counted like the Publications page lists
+# them: ALEPH publications from 2018 on.
+---
+{
+  "tags": [
+  {%- for tag in site.data.tags %}
+    {"id": {{ tag.id | jsonify }}, "text": {{ tag.text | jsonify }}, "kind": {{ tag.kind | jsonify }}, "color": {{ tag.color | jsonify }}, "icon": {{ tag.icon | jsonify }}, "page": {{ tag.page | jsonify }}}{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+  ],
+  "publications": [
+  {%- assign first = true -%}
+  {%- for p in site.data.publications -%}
+    {%- assign y = p.year | plus: 0 -%}
+    {%- if p.isALEPH and y >= 2018 and p.tags -%}
+    {%- unless first %},{% endunless %}
+    {{ p.tags | jsonify }}
+    {%- assign first = false -%}
+    {%- endif -%}
+  {%- endfor %}
+  ]
+}
