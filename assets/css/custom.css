@@ -145,3 +145,43 @@
   color: var(--color-text-secondary) !important;
 }
 .content table td { vertical-align: top; }
+
+/* Filter toggle (assets/js/custom.js): a plain heading on large screens,
+ * a collapsible control on small screens. */
+.filters-toggle {
+  all: unset;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  cursor: default;
+}
+.filters-count {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-text-inverse);
+  background: var(--color-accent);
+}
+@media (max-width: 768px) {
+  .filters-toggle {
+    cursor: pointer;
+    width: 100%;
+  }
+  .filters-toggle::after {
+    content: "";
+    margin-left: auto;
+    align-self: center;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 0.15s;
+  }
+  .filters.is-open .filters-toggle::after { transform: rotate(-135deg); }
+  .filters:not(.is-open) .filter-tag { display: none; }
+  .filters:not(.is-open) h2 { margin-bottom: 0 !important; }
+  .filters-toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+}
