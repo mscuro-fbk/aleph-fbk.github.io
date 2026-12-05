@@ -221,6 +221,9 @@ a:hover > .card.enterprise { transform: translateY(-2px); }
   max-width: 100%;
   fill: var(--color-text-primary);
 }
+/* Drawn icons (SVG sprites) on tool cards (Tools, Wiki, Companion Materials) are in the
+ * site blue; image logos keep their own colours. */
+.card.tool .card-image svg { fill: var(--color-accent); }
 
 /* Text: title, then one or two muted lines; the theme's divider only appears for
  * cards with a description, which made cards look different from each other. */

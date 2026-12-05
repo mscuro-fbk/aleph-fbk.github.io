@@ -1,7 +1,7 @@
 ---
 # coming from "_includes/list-items.html"
 #id: CP4PETs                     # ID of the tool
-#logo: "/assets/svg/material-design-icons/icons.svg#pets"                          # "/assets/areas/tools/<image name>" or 
+#logo: "/assets/svg/resources/icons.svg#paw-cut"                          # "/assets/areas/tools/<image name>" or 
                                 # "/assets/svg/material-design-icons/icons.svg#<icon id>" or 
                                 # "/assets/svg/fontawesome-6.4.0/icons.svg#<icon id>"
 

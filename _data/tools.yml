@@ -15,7 +15,7 @@
 - id: CP4PETs
   name: Cryptographic Primitives for Privacy-Enhancing Technologies
   nameAddon: Cryptographic PETs 🐕—reliable, well-behaved, and safe to keep around.
-  logo: /assets/svg/material-design-icons/icons.svg#pets
+  logo: /assets/svg/resources/icons.svg#paw-cut
   urlDocumentation:
     unit: /tools/CP4PETs
 
