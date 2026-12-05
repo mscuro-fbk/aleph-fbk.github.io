@@ -2,6 +2,7 @@
 title: Past Internships and Theses
 layout: page
 permalink: /offers/past/
+hide_hero: true
 ---
 
 <p></p>

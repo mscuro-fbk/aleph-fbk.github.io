@@ -2,6 +2,7 @@
 title: News
 layout: page
 permalink: /news/
+hide_hero: true
 ---
 
 <p></p>

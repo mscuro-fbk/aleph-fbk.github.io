@@ -39,7 +39,8 @@ social:
 livereload: true
 primary-color: "#0068b4"
 show_publication_tags: true
-hide_hero: false     # every page gets a title band; the homepage keeps the large one
+hide_hero: true      # lets a page hide its title band (theme _layouts/default.html); the
+                     # default below shows it, section pages set hide_hero: true
 
 ## DO NOT MODIFY
 lang: en
@@ -68,6 +69,8 @@ collections:
   events:
     output: true
     layout: page
+  offers:           # Internships and Theses (/offers/, /offers/past/)
+    output: true
   people:
     output: true
     layout: page
@@ -87,6 +90,11 @@ collections:
     layout: topic
 
 defaults:
+  - scope:
+      path: ""
+    values:
+      hide_hero: false   # title band on every page (person, project, tool, topic...);
+                         # section pages whose title only repeats the menu set it true
   - scope:
       path: ""
       type: pages

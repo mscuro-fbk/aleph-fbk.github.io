@@ -10,34 +10,34 @@
       link: /people/
     - name: Former Members
       link: /people/former
-- name: Publications
-  link: /publications/
 - name: Research
+  link: /publications/
+  dropdown:
+    - name: Publications
+      link: /publications/
+    - name: Tools
+      link: /tools/
+    - name: Wiki
+      link: /wiki/
+    - name: Companion Materials
+      link: /companion/
+- name: Institutional
   link: /projects/
   dropdown:
     - name: Projects
       link: /projects/
-    - name: Tools
-      link: /tools/
-    - name: Resources
-      link: /resources/
-- name: Activities
+    - name: Collaborations
+      link: /collaborations/
+- name: Outreach
   link: /teaching/
   dropdown:
     - name: Teaching
       link: /teaching/
+    - name: Internships and Theses
+      link: /offers/
     - name: Events
       link: /events/
     - name: Dissemination
       link: /dissemination/
-    - name: Collaborations
-      link: /collaborations/
 # - name: News
 #   link: /news/
-# - name: Internships and Theses
-#   link: /offers/
-#   dropdown:
-#     - name: Open Calls
-#       link: /offers/
-#     - name: Past Calls
-#       link: /offers/past

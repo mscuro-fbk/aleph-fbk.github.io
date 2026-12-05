@@ -1,7 +1,7 @@
 ---
 title: Collaborations
-subtitle: Joint initiatives with other institutions
 layout: list-collaborations
 permalink: /collaborations/
+hide_hero: true
 currentParameter: isCurrent
 ---
