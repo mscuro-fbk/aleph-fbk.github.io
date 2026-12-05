@@ -1,44 +1,18 @@
 // Site-level script. The theme ships an empty /assets/js/custom.js and loads it after
-// its own theme.js (theme _includes/footer-scripts.html), so the topic filter is
-// already initialised (including any ?topics= URL parameter) when this runs.
+// its own theme.js (theme _includes/footer-scripts.html), so the page is parsed and the
+// theme's topic filter is already initialised (including any ?topics= URL parameter)
+// when this runs. Styles for everything here are in assets/css/custom.css.
+//
+//   1. Navigation: highlight the menu entry of the current page
+//   2. Publications page: year headings, filter toggle, Areas/Topics groups, and the
+//      selected-topic banner
+// The homepage research graph is in assets/js/d3Graph.js.
 
-// Topic filter: turn the "Filter by Topic" heading into a toggle. On small screens the
-// chips are collapsed until the toggle is pressed (CSS in custom.css); on larger screens
-// it reads as a plain heading. The toggle shows how many topics are selected.
-(function () {
-  var box = document.querySelector(".filters");
-  var heading = box && box.querySelector("h2");
-  if (!heading) return;
 
-  var label = heading.textContent.trim();
-  var button = document.createElement("button");
-  button.type = "button";
-  button.className = "filters-toggle";
-  button.setAttribute("aria-expanded", "false");
-  heading.textContent = "";
-  heading.appendChild(button);
-
-  function render() {
-    var n = box.querySelectorAll(".filter-tag.filter-selected").length;
-    button.innerHTML = '<span class="filters-label"></span>' +
-      (n ? '<span class="filters-count">' + n + " selected</span>" : "");
-    button.firstChild.textContent = label;
-  }
-
-  button.addEventListener("click", function () {
-    var open = box.classList.toggle("is-open");
-    button.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  // theme.js toggles .filter-selected on click; re-render after it has run
-  box.addEventListener("click", function (e) {
-    if (e.target.closest(".filter-tag")) setTimeout(render, 0);
-  });
-  render();
-})();
-
-// Navigation: the theme marks a dropdown parent active only when the URL contains the
-// parent's own link, so "Research" lit up on Projects but not on Tools. Mark the parent
-// (and the matching entry) from the dropdown entries instead.
+// ===== 1. Navigation =====
+// The theme marks a dropdown parent active only when the URL contains the parent's own
+// link, so "Research" lit up on Projects but not on Tools. Mark the parent (and the
+// matching entry) from the dropdown entries instead.
 (function () {
   function norm(path) { return path.replace(/\/+$/, "") || "/"; }
   var here = norm(location.pathname);
@@ -54,48 +28,95 @@
   });
 })();
 
-// Publications page: group the topic filter into areas and topics (the kinds in
-// _data/tags.yml, read from the generated /assets/json/research-graph.json), and when
-// tags are selected show a banner that connects the selection to the homepage research
-// graph: the number of publications, the other tags on those publications ("related"),
-// a link to the tag on the graph (/?topic=<tag>#d3jsGraph) and a way to clear the
-// filter. The URL is kept in sync with the selection (?topics=A|B), so a filtered view
-// can be shared.
+
+// ===== 2. Publications page =====
+// The theme's filter (theme.js) shows and hides the publications and toggles
+// .filter-selected on the chips; each part below reacts to that.
+
+// Year headings: theme.js rewrites #number-publications-YEAR after each filter change;
+// hide the years that have no publication matching the selected topics.
+(function () {
+  document.querySelectorAll("h1.year [id^='number-publications-']").forEach(function (count) {
+    var header = count.closest("h1");
+    var update = function () { header.style.display = count.textContent.trim() === "0" ? "none" : ""; };
+    new MutationObserver(update).observe(count, { childList: true, characterData: true, subtree: true });
+    update();
+  });
+})();
+
+// Filter box: the "Filter by Topic" heading becomes a toggle showing how many topics are
+// selected (collapsed on small screens); the chips are grouped into Areas and Topics; and
+// a banner under the box connects the selection to the homepage research graph: the
+// number of publications, the other tags on those publications ("related"), a link to
+// the tag on the graph (/?topic=<tag>#d3jsGraph) and a way to clear the filter. The URL
+// is kept in sync with the selection (?topics=A|B), so a filtered view can be shared.
 (function () {
   var box = document.querySelector(".filters");
-  if (!box || !document.querySelector("ul.publications")) return;
-
-  var banner = document.createElement("div");
-  banner.className = "topic-banner";
-  banner.hidden = true;
-  box.parentNode.appendChild(banner);
+  var heading = box && box.querySelector("h2");
+  if (!heading) return;
+  var hasList = !!document.querySelector("ul.publications");
 
   function chip(id) { return box.querySelector('.filter-tag[data-id-tag="' + id + '"]'); }
+  function selected() { return Array.prototype.slice.call(box.querySelectorAll(".filter-tag.filter-selected")); }
   function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+  // --- Toggle heading
+  var label = heading.textContent.trim();
+  var toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "filters-toggle";
+  toggle.setAttribute("aria-expanded", "false");
+  heading.textContent = "";
+  heading.appendChild(toggle);
+  toggle.addEventListener("click", function () {
+    var open = box.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  function renderToggle() {
+    var n = selected().length;
+    toggle.innerHTML = '<span class="filters-label"></span>' +
+      (n ? '<span class="filters-count">' + n + " selected</span>" : "");
+    toggle.firstChild.textContent = label;
+  }
+
+  // --- Areas / Topics groups (the tag kinds in _data/tags.yml, read from the generated
+  // /assets/json/research-graph.json)
+  if (hasList) {
+    fetch("/assets/json/research-graph.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (data) {
+      var groups = [["Areas", ["application", "research"]], ["Topics", ["technique"]]];
+      groups.forEach(function (g) {
+        var groupLabel = document.createElement("div");
+        groupLabel.className = "filters-group";
+        groupLabel.textContent = g[0];
+        var first = true;
+        data.tags.forEach(function (t) {
+          var c = chip(t.id);
+          if (!c || g[1].indexOf(t.kind) < 0) return;
+          if (first) { box.appendChild(groupLabel); first = false; }
+          c.classList.add("tag-kind-" + t.kind);
+          box.appendChild(c);
+        });
+      });
+    }).catch(function () {});
+  }
+
+  // --- Selected-topic banner
+  var banner = null;
+  if (hasList) {
+    banner = document.createElement("div");
+    banner.className = "topic-banner";
+    banner.hidden = true;
+    box.parentNode.appendChild(banner);
+  }
+
   function visible() {
     return Array.prototype.filter.call(document.querySelectorAll("ul.publications > li[data-tags]"),
       function (li) { return li.style.display !== "none"; });
   }
 
-  fetch("/assets/json/research-graph.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (data) {
-    var groups = [["Areas", ["application", "research"]], ["Topics", ["technique"]]];
-    groups.forEach(function (g) {
-      var label = document.createElement("div");
-      label.className = "filters-group";
-      label.textContent = g[0];
-      var first = true;
-      data.tags.forEach(function (t) {
-        var c = chip(t.id);
-        if (!c || g[1].indexOf(t.kind) < 0) return;
-        if (first) { box.appendChild(label); first = false; }
-        c.classList.add("tag-kind-" + t.kind);
-        box.appendChild(c);
-      });
-    });
-  }).catch(function () {});
-
-  function render() {
-    var sel = Array.prototype.slice.call(box.querySelectorAll(".filter-tag.filter-selected"));
+  function renderBanner() {
+    var sel = selected();
     var ids = sel.map(function (e) { return e.getAttribute("data-id-tag"); });
     history.replaceState(null, "", ids.length ? "?topics=" + ids.join("|") : location.pathname);
     if (!ids.length) { banner.hidden = true; return; }
@@ -132,6 +153,12 @@
     });
   }
 
+  // --- Re-render after each chip click (theme.js toggles .filter-selected in its own
+  // click handler, so wait for it to run)
+  function render() {
+    renderToggle();
+    if (banner) renderBanner();
+  }
   box.addEventListener("click", function (e) {
     if (e.target.closest(".filter-tag")) setTimeout(render, 0);
   });

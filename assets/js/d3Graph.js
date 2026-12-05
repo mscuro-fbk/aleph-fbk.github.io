@@ -22,11 +22,8 @@
 
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 
-const KINDS = [
-    { id: "application", label: "Application areas", area: true },
-    { id: "research", label: "Research areas", area: true },
-    { id: "technique", label: "Topics", area: false },
-];
+// Tag kinds (_data/tags.yml) drawn as areas; every other kind (technique) is a topic.
+const AREA_KINDS = ["application", "research"];
 const ICONS = "/assets/svg/fontawesome-6.4.0/icons.svg#";
 const MAX_LINE = 16;         // characters per label line before wrapping
 // Areas sit on an ellipse in this order (neighbours share most topics); areas not in
@@ -38,8 +35,9 @@ const AREA_ORDER = ["CloudComputing", "AccessControl", "IoT", "Compliance", "Cry
 // with the most, never below R_MIN.
 const R_MAX = 30, R_MIN = 10;
 const ICON_MAX = 26;
+const GAP = 10;              // minimum space between two nodes' boxes (see separate())
 
-function isArea(tag) { return KINDS.some(k => k.id === tag.kind && k.area); }
+function isArea(tag) { return AREA_KINDS.includes(tag.kind); }
 
 function icon(d) { return Math.min(d.r * 1.1, ICON_MAX); }
 
@@ -159,7 +157,6 @@ function layout(graph, width, font, measure) {
 // `vertical`), shared between the two nodes; a pinned node does not move (unless
 // `movePinned`), so the other one takes the whole move. Returns whether anything
 // overlapped.
-const GAP = 10;
 function separate(nodes, gap, push, vertical = false, movePinned = false) {
     let any = false;
     for (let i = 0; i < nodes.length; i++) {

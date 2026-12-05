@@ -28,19 +28,6 @@ filter_tags: true
         <hr />
     </div>        
 
-    <!-- theme.js rewrites #number-publications-YEAR after each filter change;
-         hide the years that have no publication matching the selected topics. -->
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            document.querySelectorAll("h1.year [id^='number-publications-']").forEach(function (count) {
-                var header = count.closest("h1");
-                var update = function () { header.style.display = count.textContent.trim() === "0" ? "none" : ""; };
-                new MutationObserver(update).observe(count, { childList: true, characterData: true, subtree: true });
-                update();
-            });
-        });
-    </script>
-
     <div class="column is-12">
         <h1>Past Publications</h1>
         <p>ALEPH was created in 2023; topic, project, and members' personal pages may include prior publications.</p>

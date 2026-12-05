@@ -14,19 +14,6 @@ show_sidebar: false
 {% assign cols = page.cols | default: "one-quarter" %}
 {% assign resources = site.data.resources | where: "section", page.section %}
 
-{% comment %} Card icons in the site's primary blue (_config.yml primary-color), lighter in dark mode. {% endcomment %}
-<style>
-    .resources-list .card.tool .card-image svg { fill: {{ site.primary-color | default: "#0068b4" }}; }
-    [data-theme="dark"] .resources-list .card.tool .card-image svg { fill: #5aa6e6; }
-    @media (prefers-color-scheme: dark) {
-        :root:not([data-theme]) .resources-list .card.tool .card-image svg { fill: #5aa6e6; }
-        :root:not([data-theme]) .resources-list .resource-badge { background: #3a2d0d; color: #f0b630; border-color: #6b5214; }
-    }
-    /* "In the making" and similar: a small amber label above the name */
-    .resources-list .resource-badge { display: inline-block; margin-bottom: .5rem; padding: .1rem .55rem; border: 1px solid #f0c96a; border-radius: 999px; background: #fdf0d2; color: #8a5a00; font-size: .72rem; letter-spacing: .02em; }
-    [data-theme="dark"] .resources-list .resource-badge { background: #3a2d0d; color: #f0b630; border-color: #6b5214; }
-</style>
-
 <div class="columns is-multiline collaborations resources-list">
     {% assign intro = content | strip %}{% if intro != "" %}
         <div class="column is-12">
