@@ -12,8 +12,19 @@ hide_hero: false
 #                                 # (if "true", show "Main Projects" instead  
 #                                 # of "Related Projects" in the page)
 
-publications:                     # List of IDs of related publications
+publications:                     # List of IDs of related publications (all those tagged
+                                  # PrivacyEnhancingCryptography in _data/publications.yml)
+    - WPES26
+    - ACSW2026
+    - SECRYPT2025 RiccardoLongo
+    - SECRYPT2025 RiccardoGermenia
+    - PrivCrypt25
+    - AIMS2025 EnricoSorbera
+    - SECRYPT2024 RiccardoLongo
+    - JMC 2024 MarcoCalderini
+    - JISA 2024 AndreaFlamini
     - SECRYPT2023
+    - EVOTEID2022
 
 # theses:                         # List of IDs of related theses
 #     - 
@@ -21,8 +32,8 @@ publications:                     # List of IDs of related publications
 # events:                         # List of IDs of related events
 #     - 
 
-# tools:                          # List of IDs of related tools
-#     - 
+tools:                            # List of IDs of related tools
+    - CP4PETs
 
 projects:                         # List of IDs of related projects
     - SERICS

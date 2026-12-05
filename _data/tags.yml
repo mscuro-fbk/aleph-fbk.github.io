@@ -4,15 +4,21 @@
 # Two kinds of tags, as in the graph:
 #   - areas: the broad lines of work. Big nodes on the graph. Every publication has
 #     at least one area.
-#       kind: application   (vermillion ring) where the work is applied,
+#       kind: application   (vermillion ring) a macro area that a reader understands
+#                           without specific knowledge: where the work is applied,
 #                           e.g. E-Voting, Digital Identity, Regulation and Compliance
-#       kind: research      (blue ring)       the research line it belongs to,
+#       kind: research      (blue ring) a more technical classification, still at the
+#                           macro level: the research line the work belongs to,
 #                           e.g. Access Control, Cryptanalysis and Security Proofs
-#   - topics: the specific technique or method the work uses or studies.
-#       kind: technique     (green ring), the leaves of the graph
+#   - topics: the specific technique or research topic the work uses or studies.
+#       kind: technique     (green ring), the leaves of the graph. Name it as a research
+#                           topic (e.g. "Usable Security"), not a generic quality
+#                           (e.g. "Usability").
 # The three colours are from the Okabe-Ito colour-blind-safe palette.
 # Give a publication the areas it serves and the topics it uses; the graph draws an
 # edge between two tags whenever at least one publication carries both.
+# The graph shows a topic only once it has two publications (minTopicPapers in
+# assets/json/research-graph.json); the Publications filter lists every tag.
 #
 # KEEP THE ORDER: areas first, then topics, each alphabetical by text. The filter on
 # the Publications page lists tags in this order.
@@ -90,11 +96,35 @@
 
 # ===== Topics: techniques =====
 
+- id: AuthProtocols
+  text: "Authentication and Authorization Protocols"
+  kind: technique
+  color: "#009E73"
+  icon: right-to-bracket
+
 - id: Blockchain
   text: "Blockchain and Consensus"
   kind: technique
   color: "#009E73"
   icon: cubes
+
+- id: CloudNative
+  text: "Cloud-Native Security"
+  kind: technique
+  color: "#009E73"
+  icon: boxes-stacked
+
+- id: CodeBasedCryptography
+  text: "Code-based Cryptography"
+  kind: technique
+  color: "#009E73"
+  icon: qrcode
+
+- id: CoercionResistance
+  text: "Coercion Resistance"
+  kind: technique
+  color: "#009E73"
+  icon: hand-fist
 
 - id: CAC
   text: "Cryptographic Access Control"
@@ -108,17 +138,17 @@
   color: "#009E73"
   icon: signature
 
+- id: SymbolicModelVerification
+  text: "Formal Protocol Verification"
+  kind: technique
+  color: "#009E73"
+  icon: check-double
+
 - id: FunctionalEncryption
   text: "Functional Encryption"
   kind: technique
   color: "#009E73"
   icon: filter
-
-- id: HardwareBasedSecurity
-  text: "Hardware-based Security"
-  kind: technique
-  color: "#009E73"
-  icon: microchip
 
 - id: HomomorphicEncryption
   text: "Homomorphic Encryption"
@@ -132,6 +162,12 @@
   color: "#009E73"
   icon: atom
 
+- id: Revocation
+  text: "Revocation"
+  kind: technique
+  color: "#009E73"
+  icon: ban
+
 - id: SearchableEncryption
   text: "Searchable Encryption"
   kind: technique
@@ -143,12 +179,6 @@
   kind: technique
   color: "#009E73"
   icon: users-gear
-
-- id: SymbolicModelVerification
-  text: "Symbolic Model Verification"
-  kind: technique
-  color: "#009E73"
-  icon: check-double
 
 - id: ThreatModelling
   text: "Threat Modelling and Risk Assessment"
@@ -162,8 +192,14 @@
   color: "#009E73"
   icon: puzzle-piece
 
+- id: HardwareBasedSecurity
+  text: "Trusted Hardware"
+  kind: technique
+  color: "#009E73"
+  icon: microchip
+
 - id: Usability
-  text: "Usability"
+  text: "Usable Security"
   kind: technique
   color: "#009E73"
   icon: hand-pointer

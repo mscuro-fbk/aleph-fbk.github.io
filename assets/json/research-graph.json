@@ -4,8 +4,11 @@ layout: null
 # the Publications page (assets/js/custom.js), generated from _data/tags.yml and
 # _data/publications.yml. Publications are counted like the Publications page lists
 # them: ALEPH publications from 2018 on.
+# minTopicPapers: a topic (kind technique) is drawn on the graph only from this many
+# publications on; areas are always drawn. The Publications page still lists every topic.
 ---
 {
+  "minTopicPapers": 2,
   "tags": [
   {%- for tag in site.data.tags %}
     {"id": {{ tag.id | jsonify }}, "text": {{ tag.text | jsonify }}, "kind": {{ tag.kind | jsonify }}, "color": {{ tag.color | jsonify }}, "icon": {{ tag.icon | jsonify }}, "page": {{ tag.page | jsonify }}}{% unless forloop.last %},{% endunless %}

@@ -4,7 +4,10 @@
 // _data/tags.yml and _data/publications.yml (see that file), so the graph always
 // matches the publication tags:
 //   - one node per tag: areas (kind application / research) are the big vermillion and
-//     blue nodes, topics (kind technique) are the small green leaves;
+//     blue nodes, topics (kind technique) are the small green leaves. A topic is only
+//     drawn once it has minTopicPapers publications (set in research-graph.json), so the
+//     graph shows lines of work, not one-off papers; the Publications page still lists
+//     every topic;
 //   - an edge between an area and a topic, or between two topics, when at least one
 //     publication carries both tags (area-area pairs are left out: most publications
 //     have more than one area and those edges would hide the structure);
@@ -57,6 +60,13 @@ function wrap(label) {
     return lines;
 }
 
+// Whether a tag gets a node: areas with at least one publication, topics with at least
+// minTopicPapers. (assets/js/custom.js applies the same rule to the "See it on the
+// research map" link on the Publications page.)
+function onGraph(tag, count, data) {
+    return (count[tag.id] || 0) >= (isArea(tag) ? 1 : data.minTopicPapers || 1);
+}
+
 // Nodes, edges and counts from the tag list and the publications' tag lists.
 function buildGraph(data) {
     const count = {}, pair = {};
@@ -68,14 +78,12 @@ function buildGraph(data) {
                 pair[k] = (pair[k] || 0) + 1;
             }
     }
-    const byId = new Map(data.tags.map(t => [t.id, t]));
-    const nodes = data.tags
-        .filter(t => count[t.id] > 0)
-        .map(t => ({ ...t, area: isArea(t), count: count[t.id] }));
+    const shown = new Map(data.tags.filter(t => onGraph(t, count, data)).map(t => [t.id, t]));
+    const nodes = [...shown.values()].map(t => ({ ...t, area: isArea(t), count: count[t.id] }));
     const links = [];
     for (const [k, n] of Object.entries(pair)) {
         const [a, b] = k.split("\u0000");
-        const ta = byId.get(a), tb = byId.get(b);
+        const ta = shown.get(a), tb = shown.get(b);
         if (!ta || !tb || (isArea(ta) && isArea(tb))) continue;
         links.push({ source: a, target: b, value: n, between: isArea(ta) || isArea(tb) ? "area" : "topics" });
     }

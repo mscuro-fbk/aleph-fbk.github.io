@@ -81,9 +81,20 @@
   }
 
   // --- Areas / Topics groups (the tag kinds in _data/tags.yml, read from the generated
-  // /assets/json/research-graph.json)
+  // /assets/json/research-graph.json), and which tags have a node on the research graph
+  // (the rule of onGraph() in assets/js/d3Graph.js: areas with a publication, topics
+  // with at least minTopicPapers), for the banner's map link
+  var onMap = {};
   if (hasList) {
     fetch("/assets/json/research-graph.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (data) {
+      var count = {};
+      data.publications.forEach(function (tags) { tags.forEach(function (t) { count[t] = (count[t] || 0) + 1; }); });
+      data.tags.forEach(function (t) {
+        var min = t.kind === "technique" ? (data.minTopicPapers || 1) : 1;
+        onMap[t.id] = (count[t.id] || 0) >= min;
+      });
+      render();
+
       var groups = [["Areas", ["application", "research"]], ["Topics", ["technique"]]];
       groups.forEach(function (g) {
         var groupLabel = document.createElement("div");
@@ -126,7 +137,7 @@
     var html = '<div class="topic-banner-main">' +
       '<span class="topic-banner-title">' + names + "</span>" +
       '<span class="topic-banner-count">' + shown.length + " publication" + (shown.length === 1 ? "" : "s") + "</span>" +
-      (ids.length === 1 ? '<a class="topic-banner-map" href="/?topic=' + encodeURIComponent(ids[0]) + '#d3jsGraph">See it on the research map</a>' : "") +
+      (ids.length === 1 && onMap[ids[0]] ? '<a class="topic-banner-map" href="/?topic=' + encodeURIComponent(ids[0]) + '#d3jsGraph">See it on the research map</a>' : "") +
       '<button type="button" class="topic-banner-clear">Show all publications</button>' +
       "</div>";
 
