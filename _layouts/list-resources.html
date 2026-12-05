@@ -3,15 +3,16 @@ layout: page
 show_sidebar: false
 ---
 {% comment %}
-  The Resources page: one card per entry of _data/resources.yml, in the same
+  The Wiki and Companion Materials pages (resources/wiki.md, resources/companion.md): one card per entry
+  of _data/resources.yml whose `section` matches the page's `section`, in the same
   markup and style as the theme's Tools page (list-tools.html), so both look
   alike. Each card links to the entry's url (no url: the card is not a link,
   e.g. a site still in the making); urlCode adds a "source" link, badge a
-  small label above the name.
+  small label above the name. Styles: assets/css/custom.css, section 4.
 {% endcomment %}
 
 {% assign cols = page.cols | default: "one-quarter" %}
-{% assign resources = site.data.resources %}
+{% assign resources = site.data.resources | where: "section", page.section %}
 
 {% comment %} Card icons in the site's primary blue (_config.yml primary-color), lighter in dark mode. {% endcomment %}
 <style>

@@ -124,12 +124,19 @@ You can add a thesis in the [`_data/theses.yml`](./_data/theses.yml) file using 
 2. Add a new entry in [`_data/tools.yml`](./_data/tools.yml).
 3. Add the tool's `id` to any related [`_projects/`](./_projects/).
 
-### Add a resource
+### Add a wiki page or companion material
 
-Resources are websites the unit maintains alongside its research (knowledge bases, documentation, explainers), listed on the [Resources](https://aleph.fbk.eu/resources/) page. Each one is usually its own repository published with GitHub Pages under `aleph.fbk.eu/<repository>/`.
+The unit maintains websites and documents alongside its research, listed on two pages that share one layout ([`_layouts/list-resources.html`](./_layouts/list-resources.html)):
 
-1. Add a new entry in [`_data/resources.yml`](./_data/resources.yml): `id`, `name`, `nameAddon`, an optional `description`, a `logo` (an icon from `/assets/svg/material-design-icons/icons.svg#<icon id>` or an image path), the `url` the card opens and, optionally, `urlCode` for the repository. For a site that is not online yet, leave out `url` (the card is then not a link) and add `badge: In the making`. To use a site's own symbol as its icon, add it as a `<symbol>` to [`assets/svg/resources/icons.svg`](./assets/svg/resources/icons.svg), drawn without colours (the page colours the icons), and set `logo: /assets/svg/resources/icons.svg#<symbol id>`.
-2. The page itself ([`resources.md`](./resources.md), layout [`_layouts/list-resources.html`](./_layouts/list-resources.html)) needs no change.
+- [Wiki](https://aleph.fbk.eu/wiki/) ([`resources/wiki.md`](./resources/wiki.md)): knowledge bases, guides and explainers that stand on their own;
+- [Companion Materials](https://aleph.fbk.eu/companion/) ([`resources/companion.md`](./resources/companion.md)): material that accompanies a specific paper (appendices, tables, datasets, atlases).
+
+Something that is both, such as a knowledge base written with a paper, goes in the Wiki.
+
+Software and applications go on the Tools page instead (see above). Each website is usually its own repository published with GitHub Pages under `aleph.fbk.eu/<repository>/`; material for a single paper can also be a page in [`_complementary`](./_complementary/).
+
+1. Add a new entry in [`_data/resources.yml`](./_data/resources.yml): `id`, `section` (`wiki` or `companion`), `name`, `nameAddon`, an optional `description`, a `logo` (an icon from `/assets/svg/material-design-icons/icons.svg#<icon id>` or an image path), the `url` the card opens and, optionally, `urlCode` for the repository. For a site that is not online yet, leave out `url` (the card is then not a link) and add `badge: Coming soon`. To use a site's own symbol as its icon, add it as a `<symbol>` to [`assets/svg/resources/icons.svg`](./assets/svg/resources/icons.svg), drawn without colours (the page colours the icons), and set `logo: /assets/svg/resources/icons.svg#<symbol id>`.
+2. The pages themselves need no change.
 
 ### Add a publication
 You can add a publication in the [`_data/publications.yml`](./_data/publications.yml) file using the template you find at the top of the file.
