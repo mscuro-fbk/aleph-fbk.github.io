@@ -15,6 +15,22 @@
 
 ## 2026
 
+- id: DavidIoanHangu_BA
+  author: DavidIoanHangu_BA
+  title: "Designing and Developing a Blockchain Course for the ECTEG"
+  type: B
+  abstract: >
+    When a ransomware attack ends with a payment in cryptocurrency, the investigators who follow the money need to understand how blockchains really work, from the hash functions and digital signatures they are built on to the wallets that criminals use. Training Law Enforcement Agents (LEAs) to do this is part of the mission of the European Cybercrime Training and Education Group (ECTEG), and this thesis was carried out within its blockchain project. The project needs training material that starts from the cryptographic foundations, suits officers with different technical backgrounds, can be reused in other ECTEG projects, and lets trainers check what learners have understood. We developed it: an online, on-demand course with four independent modules (hash functions, digital signatures, blockchain basics, and wallets), whose lessons and exercises follow the first three levels of Bloom’s Taxonomy: Remember, Understand, and Apply. To turn knowledge into practice, we also designed a Capture The Flag (CTF) simulation, called “Operation Jackal”, in which learners act as investigators who chase a criminal through four challenges, one for each module, where every solution unlocks the next challenge. We tested the course in a pilot study with four volunteers, who took it in person at Fondazione Bruno Kessler (FBK). They found it clear, all of them said it met their expectations, and all felt more confident with blockchain concepts afterwards. Everyone fully achieved the learning objectives of the hash functions and digital signatures modules, while only one participant fully achieved those of the wallets module, which is therefore the first to improve. Since the volunteers had a mathematical background and were not LEAs, these results are preliminary. The author designed and wrote the content of the four modules and their exercises, and designed and developed the CTF simulation, including its story and challenges.
+  supervisor:
+    - Silvio Ranise
+  co-supervisor:
+    - RiccardoLongo
+    - StefanoBerlato
+  year: 2026
+  #awards:             # Eventual awards (e.g., CLUSIT)
+  institution: University of Trento
+  #link:               # Link to the thesis, if present (e.g., IRIS handle)
+
 - id: MatteoSantAnaCasarotto_BA
   author: MatteoSantAnaCasarotto_BA
   title: "Re-engineering CryptoAC in Rust: Cryptographic Access Control for E2E Encryption in Cloud Native Applications"
