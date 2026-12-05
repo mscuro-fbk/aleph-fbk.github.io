@@ -1,9 +1,9 @@
 # Cards on three pages, all drawn by the theme's _includes/list-tools.html and chosen by
 # the `section` field:
 #   no section          -> /tools/ (_tools/index.md): software and applications
-#   section: wiki       -> /wiki/ (resources/wiki.md): knowledge bases, guides and
+#   section: wiki       -> /wiki/ (_tools/wiki.md): knowledge bases, guides and
 #                          explainers that stand on their own
-#   section: companion  -> /companion/ (resources/companion.md): material that accompanies
+#   section: companion  -> /companion/ (_tools/companion.md): material that accompanies
 #                          a specific paper (datasets, tables, appendices, atlases)
 # Something that is both a wiki and companion material goes in the wiki.
 # Fields: id, name, nameAddon (one line), description (optional, a sentence), logo

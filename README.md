@@ -123,8 +123,8 @@ You can add a thesis in the [`_data/theses.yml`](./_data/theses.yml) file using 
 Three pages show cards from one data file, [`_data/tools.yml`](./_data/tools.yml), drawn by the theme's tool cards; the `section` field of an entry chooses the page:
 
 - [Tools](https://aleph.fbk.eu/tools/) ([`_tools/index.md`](./_tools/index.md)), no `section`: software and applications;
-- [Wiki](https://aleph.fbk.eu/wiki/) ([`resources/wiki.md`](./resources/wiki.md)), `section: wiki`: knowledge bases, guides and explainers that stand on their own;
-- [Companion Materials](https://aleph.fbk.eu/companion/) ([`resources/companion.md`](./resources/companion.md)), `section: companion`: material that accompanies a specific paper (appendices, tables, datasets, atlases).
+- [Wiki](https://aleph.fbk.eu/wiki/) ([`_tools/wiki.md`](./_tools/wiki.md)), `section: wiki`: knowledge bases, guides and explainers that stand on their own;
+- [Companion Materials](https://aleph.fbk.eu/companion/) ([`_tools/companion.md`](./_tools/companion.md)), `section: companion`: material that accompanies a specific paper (appendices, tables, datasets, atlases).
 
 Something that is both a wiki and companion material goes in the Wiki. A wiki or companion site is usually its own repository published with GitHub Pages under `aleph.fbk.eu/<repository>/`; material for a single paper can also be a page in [`_complementary`](./_complementary/).
 
