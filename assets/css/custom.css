@@ -90,8 +90,8 @@ body:has(.hero img.logo) .section .content .column > p { max-width: none; }
 
 
 /* ===== 4. Cards: projects, tools, collaborations, Wiki and Companion Materials =====
- * Project, tool and collaboration cards come from the theme's list layouts; the Wiki and
- * Companion Materials pages (_layouts/list-resources.html) reuse the tool card markup. */
+ * All from the theme's list layouts and includes; the Wiki and Companion Materials pages
+ * use the theme's tool cards (_includes/list-tools.html). */
 .column.project > a,
 .column.tool > a,
 .column.collaboration > a { display: block; height: 100%; }
@@ -153,24 +153,6 @@ a:hover > .card.enterprise { transform: translateY(-2px); }
   margin-bottom: 0.3rem !important;
   font-size: 0.92rem;
   line-height: 1.45;
-}
-
-/* Wiki and Companion Materials: "Coming soon" and similar, a small amber label above
- * the name (the `badge` field in _data/resources.yml) */
-.resources-list .resource-badge {
-  display: inline-block;
-  margin-bottom: .5rem;
-  padding: .1rem .55rem;
-  border: 1px solid #f0c96a;
-  border-radius: 999px;
-  background: #fdf0d2;
-  color: #8a5a00;
-  font-size: .72rem;
-  letter-spacing: .02em;
-}
-[data-theme="dark"] .resources-list .resource-badge { background: #3a2d0d; color: #f0b630; border-color: #6b5214; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .resources-list .resource-badge { background: #3a2d0d; color: #f0b630; border-color: #6b5214; }
 }
 
 

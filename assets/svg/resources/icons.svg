@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-  <!-- Icons of the cards on the Wiki, Companion Materials and Tools pages (_data/resources.yml, _data/tools.yml), with no colour of their own:
-       like the theme's icon sprites, they take the fill the page gives card icons (blue on Wiki and Companion Materials, the text
-       colour on Tools). Each one is that site's own favicon, or a symbol drawn in the same style (a figure cut out of a disc). -->
+  <!-- Icons of the cards on the Tools, Wiki and Companion Materials pages (_data/tools.yml), with no colour of their own:
+       like the theme's icon sprites, they take the fill the page gives card icons (the site blue, assets/css/custom.css).
+       Each one is that site's own favicon, or a symbol drawn in the same style (a figure cut out of a disc). -->
   <!-- Vote App: a ballot paper with a tick, cut out of a disc (vote-app-doc, static/icons/vote-ballot.svg);
        the tick is the outline of that file's 2.6-wide stroke, so it takes the same fill as the disc -->
   <symbol id="vote-ballot" viewBox="0 0 32 32">

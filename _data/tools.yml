@@ -1,3 +1,17 @@
+# Cards on three pages, all drawn by the theme's _includes/list-tools.html and chosen by
+# the `section` field:
+#   no section          -> /tools/ (_tools/index.md): software and applications
+#   section: wiki       -> /wiki/ (resources/wiki.md): knowledge bases, guides and
+#                          explainers that stand on their own
+#   section: companion  -> /companion/ (resources/companion.md): material that accompanies
+#                          a specific paper (datasets, tables, appendices, atlases)
+# Something that is both a wiki and companion material goes in the wiki.
+# Fields: id, name, nameAddon (one line), description (optional, a sentence), logo
+# ("<folder>/<image>" under /assets/areas/tools/, or "/assets/svg/...icons.svg#<icon id>"),
+# urlDocumentation (where the card links: `unit` for a page of this site, `external`
+# for another site; leave it out and the card is not a link), urlCode (optional).
+# Cards are sorted by name.
+
 - id: ACE
   name: ACE
   nameAddon: AC state-change rule extraction procedurE
@@ -25,3 +39,67 @@
   logo: CryptoAC/CryptoAC.png
   urlDocumentation:
     unit: /tools/CryptoAC
+
+
+# ===== Wiki =====
+
+- id: pqc-kb
+  section: wiki
+  name: Post-Quantum Cryptography
+  nameAddon: Knowledge base
+  description: 'A short primer on the transition to post-quantum cryptography, for cryptographers, IT professionals, compliance officers and students.'
+  logo: /assets/svg/material-design-icons/icons.svg#key
+  urlDocumentation:
+    unit: /pqc-kb/
+  urlCode: https://github.com/aleph-fbk/pqc-kb
+
+- id: digital-sovereignty-kb
+  section: wiki
+  name: European Digital Sovereignty
+  nameAddon: Knowledge base and atlas
+  description: 'Companion to the article "The Odyssey of European Digital Sovereignty and a Knowledge Base to Orient Newcomers".'
+  logo: /assets/svg/material-design-icons/icons.svg#travel_explore
+  urlDocumentation:
+    unit: /the-odyssey-of-european-digital-sovereignty/atlas/
+  urlCode: https://github.com/aleph-fbk/the-odyssey-of-european-digital-sovereignty
+
+# urlDocumentation is the PDF of a specific release: update it (version in two
+# places) when a new release is published.
+- id: hitchhikers-guide
+  section: wiki
+  name: 'The Hitchhiker''s Guide to Applied Cryptography'
+  nameAddon: Guide (PDF, v0.1.3)
+  description: 'A guided overview of relevant and current concepts in applied cryptography.'
+  logo: /assets/svg/material-design-icons/icons.svg#menu_book
+  urlDocumentation:
+    external: https://github.com/aleph-fbk/The-Hitchhiker-s-Guide-to-Applied-Cryptography/releases/download/0.1.3/the_hitchhiker_s_guide_to_applied_cryptography_v0.1.3.pdf
+  urlCode: https://github.com/aleph-fbk/The-Hitchhiker-s-Guide-to-Applied-Cryptography
+
+- id: proof-system-gallery
+  section: wiki
+  name: Proof System Gallery
+  nameAddon: Age verification · coming soon
+  description: 'The age-verification protocols for the EU Digital Identity Wallet and the proof systems they are built on, with interactive diagrams and measurements.'
+  logo: /assets/svg/resources/icons.svg#pi-cut
+
+
+# ===== Companion Materials =====
+
+- id: vote-app
+  section: companion
+  name: Vote App
+  nameAddon: E-voting documentation
+  description: 'Our coercion-resistant remote voting system: the protocol, the web bulletin board and a performance evaluation.'
+  logo: /assets/svg/resources/icons.svg#vote-ballot
+  urlDocumentation:
+    unit: /vote-app-doc/
+  urlCode: https://github.com/aleph-fbk/vote-app-doc
+
+- id: crisis2024-evote
+  section: companion
+  name: Coercion Threats in Electronic Voting
+  nameAddon: CRISIS 2024, threat analysis
+  description: 'Appendices of "Modeling and Assessing Coercion Threats in Electronic Voting": e-voting properties, STRIDE and LINDDUN for e-voting, and the threat analysis table.'
+  logo: /assets/svg/material-design-icons/icons.svg#fact_check
+  urlDocumentation:
+    unit: /complementary/CRISIS2024EVOTE/CRISIS2024EVOTE/

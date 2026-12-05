@@ -118,25 +118,18 @@ You can remove a person (e.g., former member or student):
 ### Add a thesis
 You can add a thesis in the [`_data/theses.yml`](./_data/theses.yml) file using the template you find at the top of the file.
 
-### Add a tool
+### Add a tool, a wiki page or companion material
 
-1. Create a new file in [`_tools`](./_tools/).
-2. Add a new entry in [`_data/tools.yml`](./_data/tools.yml).
-3. Add the tool's `id` to any related [`_projects/`](./_projects/).
+Three pages show cards from one data file, [`_data/tools.yml`](./_data/tools.yml), drawn by the theme's tool cards; the `section` field of an entry chooses the page:
 
-### Add a wiki page or companion material
+- [Tools](https://aleph.fbk.eu/tools/) ([`_tools/index.md`](./_tools/index.md)), no `section`: software and applications;
+- [Wiki](https://aleph.fbk.eu/wiki/) ([`resources/wiki.md`](./resources/wiki.md)), `section: wiki`: knowledge bases, guides and explainers that stand on their own;
+- [Companion Materials](https://aleph.fbk.eu/companion/) ([`resources/companion.md`](./resources/companion.md)), `section: companion`: material that accompanies a specific paper (appendices, tables, datasets, atlases).
 
-The unit maintains websites and documents alongside its research, listed on two pages that share one layout ([`_layouts/list-resources.html`](./_layouts/list-resources.html)):
+Something that is both a wiki and companion material goes in the Wiki. A wiki or companion site is usually its own repository published with GitHub Pages under `aleph.fbk.eu/<repository>/`; material for a single paper can also be a page in [`_complementary`](./_complementary/).
 
-- [Wiki](https://aleph.fbk.eu/wiki/) ([`resources/wiki.md`](./resources/wiki.md)): knowledge bases, guides and explainers that stand on their own;
-- [Companion Materials](https://aleph.fbk.eu/companion/) ([`resources/companion.md`](./resources/companion.md)): material that accompanies a specific paper (appendices, tables, datasets, atlases).
-
-Something that is both, such as a knowledge base written with a paper, goes in the Wiki.
-
-Software and applications go on the Tools page instead (see above). Each website is usually its own repository published with GitHub Pages under `aleph.fbk.eu/<repository>/`; material for a single paper can also be a page in [`_complementary`](./_complementary/).
-
-1. Add a new entry in [`_data/resources.yml`](./_data/resources.yml): `id`, `section` (`wiki` or `companion`), `name`, `nameAddon`, an optional `description`, a `logo` (an icon from `/assets/svg/material-design-icons/icons.svg#<icon id>` or an image path), the `url` the card opens and, optionally, `urlCode` for the repository. For a site that is not online yet, leave out `url` (the card is then not a link) and add `badge: Coming soon`. To use a site's own symbol as its icon, add it as a `<symbol>` to [`assets/svg/resources/icons.svg`](./assets/svg/resources/icons.svg), drawn without colours (the page colours the icons), and set `logo: /assets/svg/resources/icons.svg#<symbol id>`.
-2. The pages themselves need no change.
+1. Add a new entry in [`_data/tools.yml`](./_data/tools.yml) (fields are described at the top of the file). The card links to `urlDocumentation` (`unit` for a page of this site, `external` for another site); leave it out for something not online yet, and say so in `nameAddon` (e.g. "Age verification · coming soon"). To use a site's own symbol as its icon, add it as a `<symbol>` to [`assets/svg/resources/icons.svg`](./assets/svg/resources/icons.svg), drawn without colours (the page colours the icons), and set `logo: /assets/svg/resources/icons.svg#<symbol id>`.
+2. For a tool, also create its page in [`_tools`](./_tools/) and add the tool's `id` to any related [`_projects/`](./_projects/).
 
 ### Add a publication
 You can add a publication in the [`_data/publications.yml`](./_data/publications.yml) file using the template you find at the top of the file.
