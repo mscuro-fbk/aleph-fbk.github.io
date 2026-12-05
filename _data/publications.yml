@@ -2,7 +2,9 @@
 
 # ===== template for a new publication =====
 # - id:                       # Choose a unique ID for the publication, will be referenced later
-#   id_iris:                  # ID of the publication in FBK IRIS (e.g., "324208") (optional)
+#   id_iris:                  # ID of the publication in FBK IRIS (e.g., "324208"), the number at the end of its
+#                             # https://cris.fbk.eu/handle/11582/<ID> page. Needed for the publication to appear
+#                             # on its authors' personal pages.
 #   title:                    # Title of the publication
 #   authors:                  # Authors of the publication (create a new line for each author)
 #     -                       # ... (remember that authors should exist in "_data/people.yml")
@@ -80,6 +82,7 @@
   doi: 10.1007/978-3-031-10684-2_14
 
 - id: EVOTEID2022
+  id_iris: 335877
   title: "Adaptation of an i-voting scheme to Italian Elections for Citizens Abroad"
   authors:
     - RiccardoLongo
@@ -102,6 +105,7 @@
 
 # 2023
 - id: AppliedSciences2023
+  id_iris: 337067
   title: "On Pseudorandomness and Deep Learning: A Case Study"
   authors:
     - ZahraEbadiAnsaroudi
@@ -118,6 +122,7 @@
     - Cryptanalysis
   
 - id: EVOTEID2023
+  id_iris: 346347
   isALEPH: true
   year: 2023
   title: "Coercion-resistant i-voting with short PIN and OAuth 2.0"
@@ -164,6 +169,7 @@
   doi: 10.5220/0012084000003555
 
 - id: TCS 2023 PaoloD'Arco
+  id_iris: 343307
   title: 'Multi-stage Proof-of-Works: Properties and vulnerabilities'
   authors:
   - PaoloD'Arco
@@ -180,7 +186,7 @@
 ## 2024
 
 - id: CRISIS2024EVOTE
-  #id_iris: 
+  id_iris: 359548
   title: "Modeling and Assessing Coercion Threats in Electronic Voting"
   authors:
     - RiccardoLongo
@@ -207,7 +213,7 @@
   urlComplementary: /complementary/CRISIS2024EVOTE/CRISIS2024EVOTE
   
 - id: CRISIS2024Wallet
-  #id_iris: 
+  id_iris: 353547
   title: "Protecting Digital Identity Wallet: A Threat Model in the Age of eIDAS 2.0"
   authors:
     - AmirSharif
@@ -225,6 +231,7 @@
   doi: 10.1007/978-3-031-89350-6_6
   
 - id: EVOTEID2024
+  id_iris: 355330
   isALEPH: true
   year: 2024
   title: "Click and Cast - Assessing the Usability of Vote App"
@@ -279,6 +286,7 @@
   - ZKP
   
 - id: JMC 2024 MarcoCalderini
+  id_iris: 344807
   title: Searchable encryption with randomized ciphertext and randomized keyword search
   authors:
   - MarcoCalderini
@@ -304,6 +312,7 @@
   - PrivacyEnhancingCryptography
 
 - id: SECRYPT2024 RiccardoGermenia
+  id_iris: 348308
   title: 'Automating Compliance for Improving TLS Security Postures: An Assessment of Public Administration Endpoints'
   authors:
   - RiccardoGermenia
@@ -342,6 +351,7 @@
   doi: 10.1109/EuroSPW61312.2024.00086
   
 - id: SECRYPT2024 RiccardoLongo
+  id_iris: 355329
   title: 'Amun: Securing E-Voting Against Over-the-Shoulder Coercion'
   authors:
   - RiccardoLongo
@@ -358,6 +368,7 @@
 ## 2025
 
 - id: AIMS2025 EnricoSorbera
+  id_iris: 367147
   title: 'Adaptive Federated Learning with Functional Encryption: A Comparison of
     Classical and Quantum-safe Options'
   authors:
@@ -376,6 +387,7 @@
   - SecAgg
 
 - id: DCC 2025 MicheleBattagliola
+  id_iris: 361247
   title: Security of fixed-weight repetitions of special-sound multi-round interactive
     proofs
   authors:
@@ -393,6 +405,7 @@
   - ZKP
 
 - id: DCC 2025 MicheleBattagliola_2
+  id_iris: 365527
   title: Extensible decentralized secret sharing and application to Schnorr signatures
   authors:
   - MicheleBattagliola
@@ -408,6 +421,7 @@
   - ThresholdCryptography
   
 - id: EURASIP J. on Info. Security 2025 ZahraEbadiAnsaroudi
+  id_iris: 354507
   title: 'Navigating secure storage requirements for EUDI Wallets: a review paper'
   authors:
   - ZahraEbadiAnsaroudi
@@ -433,6 +447,7 @@
   - ThreatModelling
 
 - id: HCII25
+  id_iris: 361249
   title: 'E-Voting with Confidence: Usability Challenges in Manual Integrity Checks'
   authors:
     - SimoneBrunello
@@ -485,6 +500,7 @@
   doi: 10.1016/j.jnca.2025.104246
 
 - id: MJM 2025 MicheleBattagliola
+  id_iris: 361347
   title: "A Revision of CROSS Security: Proofs and Attacks for Multi-Round Fiat\u2013\
     Shamir Signatures"
   authors:
@@ -525,6 +541,7 @@
   doi: 10.1109/EuroSPW67616.2025.00076
 
 - id: PrivCrypt25
+  id_iris: 363987
   title: 'Enhancing E-Voting with Multiparty Class Group Encryption'
   authors:
     - MicheleBattagliola
@@ -561,6 +578,7 @@
   doi: 10.1145/3734436.3734452
   
 - id: SECRYPT2025 RiccardoGermenia
+  id_iris: 359647
   title: Comparison of Credential Status Mechanisms for the Digital Wallet Ecosystem
   authors:
   - RiccardoGermenia
@@ -576,6 +594,7 @@
   - CloudComputing
 
 - id: SECRYPT2025 RiccardoLongo
+  id_iris: 361248
   title: 'MK-SEAC: Multi-Keyword Searchable Encryption with Access Control'
   authors:
   - RiccardoLongo
@@ -592,6 +611,7 @@
   - PrivacyEnhancingCryptography
   
 - id: ssr2025 ClaudioForoncelli_BA
+  id_iris: 367387
   title: "Towards Cryptography Bill of Materials Compliance"
   authors:
   - ClaudioForoncelli_BA
@@ -611,6 +631,7 @@
 ## 2026
 
 - id: CC 2026 AlessioMeneghetti
+  id_iris: 368287
   title: Weak keys in QC-MDPC-based cryptosystems via the extended euclidean algorithm
   authors:
   - AlessioMeneghetti
